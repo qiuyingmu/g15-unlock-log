@@ -95,11 +95,11 @@
   if (themeBtn) {
     themeBtn.addEventListener("click", function () {
       var root = document.documentElement;
-      var isDark = root.getAttribute("data-theme") === "dark";
+      var isLight = root.getAttribute("data-theme") === "light";
       root.classList.add("theming");
-      if (isDark) root.removeAttribute("data-theme");
-      else root.setAttribute("data-theme", "dark");
-      try { localStorage.setItem("g15-theme", isDark ? "light" : "dark"); } catch (e) {}
+      if (isLight) root.removeAttribute("data-theme");
+      else root.setAttribute("data-theme", "light");
+      try { localStorage.setItem("g15-theme", isLight ? "dark" : "light"); } catch (e) {}
       window.setTimeout(function () { root.classList.remove("theming"); }, 460);
     });
   }
@@ -250,6 +250,61 @@
 
     slider.addEventListener("input", paint);
     paint();
+  }
+
+
+  /* ---------------- section panes ---------------- */
+  var rail = document.querySelector(".rail-inner");
+  if (rail) {
+    var panes = document.querySelectorAll(".pane");
+    var railBtns = rail.querySelectorAll("button[data-tab]");
+    var paneMap = {
+      result: "result", method: "method",
+      spi: "firmware", ifr: "firmware",
+      params: "params", scripts: "scripts",
+      why: "uv", unlock: "uv", tune: "uv", verify: "uv",
+      notes: "notes"
+    };
+
+    var scrollToRail = function () {
+      var el = document.querySelector(".rail");
+      if (!el) return;
+      var y = el.getBoundingClientRect().top + window.pageYOffset - 86;
+      window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+    };
+
+    var activate = function (key, targetId) {
+      panes.forEach(function (p) { p.classList.toggle("on", p.dataset.pane === key); });
+      railBtns.forEach(function (b) { b.classList.toggle("on", b.dataset.tab === key); });
+      if (targetId) {
+        var el = document.getElementById(targetId);
+        if (el) {
+          var y = el.getBoundingClientRect().top + window.pageYOffset - 140;
+          window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+          return;
+        }
+      }
+      if (window.pageYOffset > 0) scrollToRail();
+    };
+
+    railBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var key = b.dataset.tab;
+        if (history.replaceState) history.replaceState(null, "", "#" + key);
+        activate(key, null);
+      });
+    });
+
+    var fromHash = function () {
+      var h = (location.hash || "").replace("#", "");
+      if (!h) { activate("result", null); return; }
+      var key = paneMap[h] || h;
+      if (!document.querySelector('.pane[data-pane="' + key + '"]')) key = "result";
+      activate(key, paneMap[h] ? h : null);
+    };
+
+    window.addEventListener("hashchange", fromHash);
+    fromHash();
   }
 
   /* ---------------- boot ---------------- */
