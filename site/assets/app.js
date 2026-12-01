@@ -90,20 +90,6 @@
   }
   window.addEventListener("resize", function () { movePill(document.querySelector(".lang button.on")); });
 
-  /* ---------------- theme ---------------- */
-  var themeBtn = document.getElementById("themeBtn");
-  if (themeBtn) {
-    themeBtn.addEventListener("click", function () {
-      var root = document.documentElement;
-      var isLight = root.getAttribute("data-theme") === "light";
-      root.classList.add("theming");
-      if (isLight) root.removeAttribute("data-theme");
-      else root.setAttribute("data-theme", "light");
-      try { localStorage.setItem("g15-theme", isLight ? "dark" : "light"); } catch (e) {}
-      window.setTimeout(function () { root.classList.remove("theming"); }, 460);
-    });
-  }
-
   /* ---------------- scroll progress + nav ---------------- */
   var bar = document.getElementById("progress");
   var nav = document.getElementById("nav");
@@ -254,10 +240,10 @@
 
 
   /* ---------------- section panes ---------------- */
-  var rail = document.querySelector(".rail-inner");
-  if (rail) {
+  var seg = document.getElementById("seg");
+  if (seg) {
     var panes = document.querySelectorAll(".pane");
-    var railBtns = rail.querySelectorAll("button[data-tab]");
+    var railBtns = seg.querySelectorAll("button[data-tab]");
     var paneMap = {
       result: "result", method: "method",
       spi: "firmware", ifr: "firmware",
@@ -266,10 +252,10 @@
       notes: "notes"
     };
 
-    var scrollToRail = function () {
-      var el = document.querySelector(".rail");
-      if (!el) return;
-      var y = el.getBoundingClientRect().top + window.pageYOffset - 86;
+    var scrollToPane = function () {
+      var p = document.querySelector(".pane.on");
+      if (!p) return;
+      var y = p.getBoundingClientRect().top + window.pageYOffset - 96;
       window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
     };
 
@@ -284,7 +270,7 @@
           return;
         }
       }
-      if (window.pageYOffset > 0) scrollToRail();
+      scrollToPane();
     };
 
     railBtns.forEach(function (b) {
