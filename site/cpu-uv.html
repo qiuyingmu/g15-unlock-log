@@ -61,34 +61,41 @@
 
   <header class="hero hero-sm">
     <div class="wrap hero-inner">
-      <p class="eyebrow hero-anim" style="--d:0" data-i18n="cu.eyebrow">降压指南 · i7-11800H</p>
-      <h1 class="hero-anim" style="--d:1">
-        <span data-i18n="cu.t1">同样的频率，</span>
-        <span class="l2"><span class="mark" data-i18n="cu.t2">更低的电压</span></span>
-      </h1>
-      <p class="hero-desc hero-anim" style="--d:2" data-i18n="cu.desc">
-        BIOS 只负责解锁，真正的电压在 Windows 里用 ThrottleStop 调。改错了点一下 Apply 就能回退，不用再回 Shell 重来一遍。
-      </p>
-      <div class="hero-meta hero-anim" style="--d:3">
-        <span data-i18n="cu.meta1">CpuSetup · VarStoreId 3</span>
-        <span data-i18n="cu.meta2">有效范围 ±500 mV</span>
-        <span class="ok" data-i18n="cu.meta3">起始 −50 mV</span>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow hero-anim" style="--d:0" data-i18n="cu.eyebrow">降压指南 · i7-11800H</p>
+          <h1 class="hero-anim" style="--d:1">
+            <span data-i18n="cu.t1">同样的频率，</span>
+            <span class="l2"><span class="mark" data-i18n="cu.t2">更低的电压</span></span>
+          </h1>
+          <p class="hero-desc hero-anim" style="--d:2" data-i18n="cu.desc">
+            BIOS 只负责解锁，真正的电压在 Windows 里用 ThrottleStop 调。改错了点一下 Apply 就能回退，不用再回 Shell 重来一遍。
+          </p>
+          <div class="hero-meta hero-anim" style="--d:3">
+            <span data-i18n="cu.meta1">CpuSetup · VarStoreId 3</span>
+            <span data-i18n="cu.meta2">有效范围 ±500 mV</span>
+            <span class="ok" data-i18n="cu.meta3">起始 −50 mV</span>
+          </div>
+          <div class="cta-row hero-anim" style="--d:4">
+            <a class="btn primary" href="#tune">
+              <span data-i18n="cu.cta1">直接看调压</span>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </a>
+            <a class="btn" href="downloads/g15-toolkit.zip" download>
+              <span data-i18n="cu.cta2">下载工具包</span>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M5 8l3 3 3-3M3 13h10"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="hero-visual hero-anim" style="--d:2">
+          <figure class="figure">
+            <img src="assets/img/cooling.webp" alt="笔记本散热模组特写：铜热管与风扇" width="1400" height="842" fetchpriority="high">
+            <span class="chip tl">i7-11800H</span>
+            <span class="chip tr"><span class="dot"></span>−50 mV</span>
+            <figcaption data-i18n="fig.cpu">视觉配图 · AI 生成</figcaption>
+          </figure>
+        </div>
       </div>
-      <div class="cta-row hero-anim" style="--d:4">
-        <a class="btn primary" href="#tune">
-          <span data-i18n="cu.cta1">直接看调压</span>
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-        </a>
-        <a class="btn" href="downloads/unlock-uv.nsh" download>
-          <span data-i18n="cu.cta2">下载解锁脚本</span>
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M5 8l3 3 3-3M3 13h10"/></svg>
-        </a>
-      </div>
-
-      <figure class="figure hero-anim" style="--d:5">
-        <img src="assets/img/cooling.webp" alt="笔记本散热模组特写：铜热管与风扇" width="1400" height="842" fetchpriority="high">
-        <figcaption data-i18n="fig.cpu">视觉配图 · AI 生成</figcaption>
-      </figure>
     </div>
   </header>
 
@@ -121,7 +128,7 @@
   </section>
 
   <!-- 解锁 -->
-  <section id="unlock">
+  <section id="unlock" class="alt">
     <div class="wrap">
       <div class="sec-head reveal">
         <p class="eyebrow" data-i18n="cu.ul.eyebrow">02 / 解锁</p>
@@ -235,7 +242,7 @@ setup_var.efi CpuSetup:0x13C=0x00</div>
   </section>
 
   <!-- 判定 -->
-  <section id="verify">
+  <section id="verify" class="alt">
     <div class="wrap">
       <div class="sec-head reveal">
         <p class="eyebrow" data-i18n="cu.vf.eyebrow">04 / 判定</p>
