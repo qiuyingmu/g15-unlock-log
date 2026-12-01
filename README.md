@@ -76,6 +76,20 @@
 
 > Secure Boot 需关闭，Shell 未签名。写入前建议先把 BIOS Recovery 盘（含 `BIOS_IMG.rcv`）准备好。
 
+## 固件读取与分析
+
+站点第 03、04 章是完整教程，也是整套方法的入口：
+
+**读取**（[#spi](https://qiuyingmu.art/g15/#spi)）—— Rufus 做盘、Live 环境装 flashrom、认芯片、`--ifd` 与整片读取的差别、从 `0x1000000` 切出 16MB BIOS 区、用 NVRAM 卷 GUID 校验切片位置、导出与恢复兜底。
+
+**分析**（[#ifr](https://qiuyingmu.art/g15/#ifr)）—— UEFIExtract 展开压缩节、按 `SaSetup` 的 GUID 定位模块、IFRExtractor 导出 IFR、读 `VarOffset / Size / Min-Max`，以及三个必踩的坑。
+
+命令行版本封装在 `tools/build-ifr.sh`：
+
+```bash
+./tools/build-ifr.sh g15_full.rom out/
+```
+
 ## 关键参数
 
 SaSetup 变量 GUID `72C5E28C-7783-43A1-8767-FAD73FCCAFA4`，Size `0x44C`，VarStoreId `2`。
