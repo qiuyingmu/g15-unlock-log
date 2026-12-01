@@ -63,28 +63,40 @@
   <!-- ========== HERO ========== -->
   <header class="hero">
     <div class="wrap hero-inner">
-      <p class="eyebrow hero-anim" style="--d:0" data-i18n="hero.eyebrow">解锁记录 · DELL G15 5511</p>
-      <h1 class="hero-anim" style="--d:1">
-        <span data-i18n="hero.t1">把藏在固件里的</span>
-        <span class="l2"><span class="mark" data-i18n="hero.t2">内存时序</span><span class="dim" data-i18n="hero.t3">改回来</span></span>
-      </h1>
-      <p class="hero-desc hero-anim" style="--d:2" data-i18n="hero.desc">
-        从本机 SPI 闪存读出完整固件，解析 SaSetup 的真实偏移，再用 setup_var 写入 Gear 1 与 18-19-19-38 / tRFC 460。全程只读优先、可回滚、可复现。
-      </p>
-      <div class="hero-meta hero-anim" style="--d:3">
-        <span data-i18n="hero.meta1">i7-11800H + RTX 3060</span>
-        <span data-i18n="hero.meta2">BIOS 1.45.0</span>
-        <span class="ok" data-i18n="hero.meta3">验证通过 · 2026-11-30</span>
-      </div>
-      <div class="cta-row hero-anim" style="--d:4">
-        <a class="btn primary" href="#result">
-          <span data-i18n="hero.cta1">查看实测结果</span>
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-        </a>
-        <a class="btn" href="#scripts">
-          <span data-i18n="hero.cta2">下载脚本</span>
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M5 8l3 3 3-3M3 13h10"/></svg>
-        </a>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow hero-anim" style="--d:0" data-i18n="hero.eyebrow">解锁记录 · DELL G15 5511</p>
+          <h1 class="hero-anim" style="--d:1">
+            <span data-i18n="hero.t1">把藏在固件里的</span>
+            <span class="l2"><span class="mark" data-i18n="hero.t2">内存时序</span><span class="dim" data-i18n="hero.t3">改回来</span></span>
+          </h1>
+          <p class="hero-desc hero-anim" style="--d:2" data-i18n="hero.desc">
+            从本机 SPI 闪存读出完整固件，解析 SaSetup 的真实偏移，再用 setup_var 写入 Gear 1 与 18-19-19-38 / tRFC 460。全程只读优先、可回滚、可复现。
+          </p>
+          <div class="hero-meta hero-anim" style="--d:3">
+            <span data-i18n="hero.meta1">i7-11800H + RTX 3060</span>
+            <span data-i18n="hero.meta2">BIOS 1.45.0</span>
+            <span class="ok" data-i18n="hero.meta3">验证通过 · 2026-11-30</span>
+          </div>
+          <div class="cta-row hero-anim" style="--d:4">
+            <a class="btn primary" href="#result">
+              <span data-i18n="hero.cta1">查看实测结果</span>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </a>
+            <a class="btn" href="#scripts">
+              <span data-i18n="hero.cta2">下载脚本</span>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M5 8l3 3 3-3M3 13h10"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="hero-visual hero-anim" style="--d:2">
+          <figure class="figure">
+            <img src="assets/img/hero.webp" alt="暗色背景上的红色光带与几何切割" width="1400" height="842" fetchpriority="high">
+            <span class="chip tl">G15 5511</span>
+            <span class="chip tr"><span class="dot"></span>verified</span>
+            <figcaption data-i18n="fig.home">视觉配图 · AI 生成</figcaption>
+          </figure>
+        </div>
       </div>
 
       <div class="stats hero-anim" style="--d:5">
@@ -105,11 +117,6 @@
           <div class="stat-v">2<small>×</small></div>
         </div>
       </div>
-
-      <figure class="figure hero-anim" style="--d:6">
-        <img src="assets/img/hero.webp" alt="赛博朋克风格：暗色背景上的红色光带与几何切割" width="1400" height="842" fetchpriority="high">
-        <figcaption data-i18n="fig.home">视觉配图 · AI 生成</figcaption>
-      </figure>
     </div>
   </header>
 
@@ -198,7 +205,7 @@
   </section>
 
   <!-- ========== METHOD ========== -->
-  <section id="method">
+  <section id="method" class="alt">
     <div class="wrap">
       <div class="sec-head reveal">
         <p class="eyebrow" data-i18n="method.eyebrow">02 / 方法</p>
@@ -336,7 +343,7 @@ reset -s</div>
   </section>
 
   <!-- ========== SCRIPTS ========== -->
-  <section id="scripts">
+  <section id="scripts" class="alt">
     <div class="wrap">
       <div class="sec-head reveal">
         <p class="eyebrow" data-i18n="scripts.eyebrow">04 / 脚本</p>
