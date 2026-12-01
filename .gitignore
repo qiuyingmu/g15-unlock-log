@@ -1,0 +1,9 @@
+*.rom
+*.bin
+*.exe
+*.rcv
+*.dump/
+out/
+.DS_Store
+Thumbs.db
+*.tgz
