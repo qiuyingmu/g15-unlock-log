@@ -4,6 +4,7 @@ const I18N = {
   zh: {
     /* nav */
     "nav.result": "实测",
+    "nav.status": "已验证",
     "nav.method": "方法",
     "nav.params": "参数",
     "nav.scripts": "脚本",
@@ -309,6 +310,7 @@ const I18N = {
 
   en: {
     "nav.result": "Results",
+    "nav.status": "Verified",
     "nav.method": "Method",
     "nav.params": "Registers",
     "nav.scripts": "Scripts",
