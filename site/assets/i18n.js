@@ -171,7 +171,7 @@ const I18N = {
     "cu.meta2": "有效范围 ±500 mV",
     "cu.meta3": "起始 −50 mV",
     "cu.cta1": "直接看调压",
-    "cu.cta2": "下载解锁脚本",
+    "cu.cta2": "下载工具包",
 
     "cu.why.eyebrow": "01 / 原理",
     "cu.why.title": "降压不等于降频",
@@ -399,7 +399,7 @@ const I18N = {
     "cu.meta2": "Valid range ±500 mV",
     "cu.meta3": "Start at −50 mV",
     "cu.cta1": "Jump to tuning",
-    "cu.cta2": "Get the unlock script",
+    "cu.cta2": "Get the toolkit",
 
     "cu.why.eyebrow": "01 / THEORY",
     "cu.why.title": "Undervolting is not downclocking",
