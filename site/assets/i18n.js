@@ -73,7 +73,7 @@ const I18N = {
       "setup_var 按「变量名:偏移=值」写入，比盲改字节安全；写完全关机再开机两次，让 MRC 重训。",
 
     /* params */
-    "params.eyebrow": "03 / 参数",
+    "params.eyebrow": "05 / 参数",
     "params.title": "偏移表与取值范围",
     "params.desc":
       "全部字段来自本机固件的 IFR 文本。SaSetup 的 GUID 为 72C5E28C-7783-43A1-8767-FAD73FCCAFA4，Size 0x44C。",
@@ -114,7 +114,7 @@ const I18N = {
       "0x03–0x04 是 16 位的内存电压（单位 mV，0x04B0 = 1200mV）。单写 0x03 = 0xB0 会得到 176mV 这个非法值，所以固件直接拒绝 —— 这就是当年「只有它改不动」的原因。",
 
     /* scripts */
-    "scripts.eyebrow": "04 / 脚本",
+    "scripts.eyebrow": "06 / 脚本",
     "scripts.title": "三个脚本，各自独立",
     "scripts.desc":
       "全部为手动触发，插盘开机不会自动执行任何写入。放进工具盘根目录即可。",
@@ -127,7 +127,7 @@ const I18N = {
     "sc.3.d": "微码 Undervolt Protection 拦路时的兜底方案，直接写电压偏移字段。",
 
     /* notes */
-    "notes.eyebrow": "09 / 注意",
+    "notes.eyebrow": "11 / 注意",
     "notes.title": "踩过的坑",
     "notes.desc": "这几条能省掉一整晚的无效尝试。",
     "n1.t": "更新包里没有 Setup",
@@ -174,7 +174,7 @@ const I18N = {
     "cu.cta1": "直接看调压",
     "cu.cta2": "下载工具包",
 
-    "cu.why.eyebrow": "05 / 原理",
+    "cu.why.eyebrow": "07 / 原理",
     "cu.why.title": "降压不等于降频",
     "cu.why.desc": "功耗大致按 P ≈ C × V² × f 变化。电压降 10%，动态功耗降约 19%；而频率没动，所以性能也没动。",
     "cu.c1.t": "温度",
@@ -184,13 +184,13 @@ const I18N = {
     "cu.c3.t": "噪音与续航",
     "cu.c3.d": "发热少了风扇转速自然下来；轻载场景省 2~5W，实测续航能多 10~20%。",
 
-    "cu.ul.eyebrow": "06 / 解锁",
+    "cu.ul.eyebrow": "08 / 解锁",
     "cu.ul.title": "三个开关，一次性打开",
     "cu.ul.desc": "只解 CFG Lock 是不够的。11 代还有一道 Overclocking Lock，它挡着 FLEX_RATIO，电压 MSR 照样写不进去。",
     "cu.th.change": "默认 → 目标",
     "cu.back": "返回全部脚本",
 
-    "cu.tn.eyebrow": "07 / 调压",
+    "cu.tn.eyebrow": "09 / 调压",
     "cu.tn.title": "ThrottleStop 四步",
     "cu.tn.desc": "软件调的好处是即时生效、即时回退。先在这里找到稳定点，再考虑要不要写进 BIOS 固化。",
     "cu.s1.t": "以管理员身份运行，打开 FIVR",
@@ -205,7 +205,7 @@ const I18N = {
     "cu.calc.label": "换算 / 直接写寄存器时用",
     "cu.calc.hint": "0 表示关闭降压。硬写只在 ThrottleStop 被 Undervolt Protection 拦住时才用。",
 
-    "cu.vf.eyebrow": "08 / 判定",
+    "cu.vf.eyebrow": "10 / 判定",
     "cu.vf.title": "三种现象，三种结论",
     "cu.vf.desc": "Apply 之后先别急着跑测试，看一眼数值就知道有没有真的吃进去。",
     "cu.vf.h1": "现象",
@@ -237,6 +237,58 @@ const I18N = {
     "pack.title": "完整工具盘，一次拿走",
     "pack.desc": "含 UEFI Shell 引导、setup_var、RU.efi 与三个脚本。解压到 FAT32 U 盘根目录即可用，不用再逐个下载。",
     "pack.btn": "下载打包文件",
+
+    "nav.fw": "固件",
+
+    /* ---- spi dump ---- */
+    "spi.eyebrow": "03 / 读取固件",
+    "spi.title": "把本机固件读出来",
+    "spi.desc": "Dell 的更新包里没有 Setup 模块，只有机器闪存上才有。所以第一步永远是从本机读一份完整镜像 —— 只读，不改任何东西。",
+    "spi.s1.t": "做一个 Ubuntu 启动盘",
+    "spi.s1.d": "任意 8GB 以上 U 盘。Rufus 选 GPT + UEFI，写入方式用 ISO 镜像模式。想以后随时加系统就用 Ventoy，装一次之后把 ISO 拷进去即可。",
+    "spi.s2.t": "关掉两道门",
+    "spi.s2.d": "BIOS 里 Secure Boot 设为 Disabled；Windows 里暂停 BitLocker 并记下恢复密钥。前者要加载未签名工具，后者避免固件变动后要输密钥。",
+    "spi.s3.t": "进 Live 环境，装 flashrom",
+    "spi.s3.d": "开机连按 F12 选 U 盘，菜单里选 Try Ubuntu，不要点安装。联网用手机 USB 共享最省事，然后两条命令。",
+    "spi.s4.t": "先认芯片，别急着读",
+    "spi.s4.d": "这条命令只探测、不读写。要看到芯片容量和 BIOS 区域范围，才说明通道是通的。",
+    "spi.s4.n": "正常输出里会有 Found … (32768 kB, SPI)，以及 FREG1: BIOS region is read-write。前面那些 SMM protection 警告在 Dell 上是常态，不影响读取。",
+    "spi.s5.t": "读取整片闪存",
+    "spi.s5.d": "命令里没有 -w，物理上不会写入任何东西。这台机器的描述符 flashrom 认不出来，会退化成整片 32MB 读取，这是正常的。",
+    "spi.s6.t": "切出 16MB BIOS 区",
+    "spi.s6.d": "BIOS 区从偏移 0x1000000 开始，长度 16MB。前面 16MB 是 ME 与描述符，对分析没有意义。",
+    "spi.s6.n": "第二条是校验：开头 16 个 00 之后应出现 8d 2b f1 ff 96 76 8b 4c…，那是 NVRAM 固件卷的 GUID。对上了才说明切的位置没错。",
+    "spi.s7.t": "把文件带出来",
+    "spi.s7.d": "Live 系统重启就清空。插第二个 U 盘挂载后只拷这一个文件，卸载再关机。",
+    "spi.warn.t": "读坏了怎么办",
+    "spi.warn.d": "读取本身不写任何东西，理论上不会坏。但如果中途断电或强行拔盘导致机器异常，用含 BIOS_IMG.rcv 的 FAT32 U 盘做恢复：关机状态按住 Ctrl+Esc，再插电源，进恢复界面刷回。",
+    "spi.th1": "报错",
+    "spi.th2": "换这条",
+    "spi.e1.a": "BIOS region is not readable",
+    "spi.e1.b": "Could not mmap",
+    "spi.e1.c": "启动项加内核参数 iomem=relaxed",
+    "spi.e1.d": "认不到芯片 / 全 0xFF",
+    "spi.e1.e": "确认 Secure Boot 已关，换 USB 口重试",
+
+    /* ---- ifr ---- */
+    "ifr.eyebrow": "04 / 分析固件",
+    "ifr.title": "从固件里找出偏移",
+    "ifr.desc": "固件是打包过的：Setup 模块被压缩在某个固件卷里，明文搜不到任何关键词。必须按标准工具链展开、定位、导出，才能读到每个选项的地址。",
+    "ifr.s1.t": "装两个工具",
+    "ifr.s1.d": "UEFIExtract 负责展开固件卷，IFRExtractor-RS 负责把 HII 表单转成可读文本。两个都是命令行、绿色免安装。",
+    "ifr.s2.t": "完整展开 16MB 镜像",
+    "ifr.s2.d": "压缩节会被自动解开，这是关键 —— 之后才能在展开目录里搜到 Setup 的文字。",
+    "ifr.s3.t": "定位 Setup 模块",
+    "ifr.s3.d": "不要按名字猜。用变量 GUID 搜，命中的就是 Setup 的 PE32 节；再用 SaSetup 字符串确认一次。",
+    "ifr.s4.t": "导出 IFR 文本",
+    "ifr.s4.d": "在模块目录里执行，会生成 body.bin.1.0.en-US.uefi.ifr.txt。",
+    "ifr.s5.t": "读表：VarOffset 就是地址",
+    "ifr.s5.d": "每条选项都带 VarStoreId、VarOffset、Size 和 Min/Max。VarStoreId 决定它属于哪个变量：2 是 SaSetup，3 是 CpuSetup。",
+    "ifr.s5.n": "这就是全部秘密：VarOffset 是 setup_var 里填的偏移，Max 是取值范围 —— 写超范围会被固件直接拒绝，这也是 0x03 那格当年改不动的原因。",
+    "ifr.trap.t": "三个必须知道的坑",
+    "ifr.trap.1": "明文搜不到 tCL / Gear 是正常的：它们在压缩节里，必须展开后才出现",
+    "ifr.trap.2": "镜像里可能有多套 Setup：认 SaSetup 的 GUID，而不是模块名字",
+    "ifr.trap.3": "从更新 exe 里解出的镜像不含 DXE 卷，导不出 IFR —— 必须用本机 dump",
 
     "hx.k": "实测时序",
     "hx.k2": "硬件",
@@ -311,7 +363,7 @@ const I18N = {
     "s4.d":
       "setup_var writes by name and offset, safer than poking bytes. Then power off and boot twice so the MRC retrains.",
 
-    "params.eyebrow": "03 / REGISTERS",
+    "params.eyebrow": "05 / REGISTERS",
     "params.title": "Offsets and ranges",
     "params.desc":
       "Every field comes from this machine's own IFR. SaSetup GUID is 72C5E28C-7783-43A1-8767-FAD73FCCAFA4, size 0x44C.",
@@ -351,7 +403,7 @@ const I18N = {
     "params.note":
       "0x03–0x04 is a 16-bit memory voltage in mV (0x04B0 = 1200mV). Writing only 0x03 = 0xB0 yields 176mV, an illegal value the firmware rejects — that is why this single byte seemed unchangeable.",
 
-    "scripts.eyebrow": "04 / SCRIPTS",
+    "scripts.eyebrow": "06 / SCRIPTS",
     "scripts.title": "Three scripts, kept apart",
     "scripts.desc":
       "All manual. Booting from the USB will not write anything by itself. Drop them in the root of the tool drive.",
@@ -363,7 +415,7 @@ const I18N = {
     "sc.3.t": "Hard voltage write",
     "sc.3.d": "Fallback when the microcode's Undervolt Protection blocks the MSR path.",
 
-    "notes.eyebrow": "09 / CAVEATS",
+    "notes.eyebrow": "11 / CAVEATS",
     "notes.title": "What actually bit us",
     "notes.desc": "These six save an entire evening of dead ends.",
     "n1.t": "The update package has no Setup",
@@ -408,7 +460,7 @@ const I18N = {
     "cu.cta1": "Jump to tuning",
     "cu.cta2": "Get the toolkit",
 
-    "cu.why.eyebrow": "05 / THEORY",
+    "cu.why.eyebrow": "07 / THEORY",
     "cu.why.title": "Undervolting is not downclocking",
     "cu.why.desc": "Power scales roughly as P ≈ C × V² × f. Cutting voltage 10% removes about 19% of dynamic power — the clock is untouched, so performance is untouched.",
     "cu.c1.t": "Temperature",
@@ -418,13 +470,13 @@ const I18N = {
     "cu.c3.t": "Noise and battery",
     "cu.c3.d": "Less heat means lower fan speed; 2~5W saved at idle, which measured out to 10~20% more runtime.",
 
-    "cu.ul.eyebrow": "06 / UNLOCK",
+    "cu.ul.eyebrow": "08 / UNLOCK",
     "cu.ul.title": "Three switches, one pass",
     "cu.ul.desc": "Clearing CFG Lock alone is not enough. Tiger Lake has a second Overclocking Lock guarding FLEX_RATIO — the voltage MSR stays unwritable.",
     "cu.th.change": "Default → Target",
     "cu.back": "All scripts",
 
-    "cu.tn.eyebrow": "07 / TUNE",
+    "cu.tn.eyebrow": "09 / TUNE",
     "cu.tn.title": "Four steps in ThrottleStop",
     "cu.tn.desc": "The point of doing it in software is instant apply and instant revert. Find the stable point here before committing anything to the BIOS.",
     "cu.s1.t": "Run as administrator, open FIVR",
@@ -439,7 +491,7 @@ const I18N = {
     "cu.calc.label": "Conversion / for writing the register directly",
     "cu.calc.hint": "0 disables the offset. Hard-writing is only for when Undervolt Protection blocks ThrottleStop.",
 
-    "cu.vf.eyebrow": "08 / VERIFY",
+    "cu.vf.eyebrow": "10 / VERIFY",
     "cu.vf.title": "Three symptoms, three verdicts",
     "cu.vf.desc": "Do not start benchmarking yet — one look at the number tells you whether it actually took.",
     "cu.vf.h1": "Symptom",
@@ -470,6 +522,58 @@ const I18N = {
     "pack.title": "The whole toolkit, one file",
     "pack.desc": "Ships the UEFI Shell, setup_var, RU.efi and all three scripts. Unzip to the root of a FAT32 USB drive — no per-file downloads.",
     "pack.btn": "Download the zip",
+
+    "nav.fw": "Firmware",
+
+    /* ---- spi dump ---- */
+    "spi.eyebrow": "03 / DUMPING",
+    "spi.title": "Read the firmware off the chip",
+    "spi.desc": "Dell's update package has no Setup module — it only exists on the machine's flash. So step one is always a full local dump. Read-only, nothing gets written.",
+    "spi.s1.t": "Make an Ubuntu USB",
+    "spi.s1.d": "Any 8GB stick. In Rufus pick GPT + UEFI and ISO image mode. Ventoy works too and makes adding other systems a copy-paste later.",
+    "spi.s2.t": "Turn off two gates",
+    "spi.s2.d": "Set Secure Boot to Disabled in the BIOS; suspend BitLocker in Windows and note the recovery key. The first is needed to load unsigned tools, the second avoids a key prompt after the firmware changes.",
+    "spi.s3.t": "Boot the live session, install flashrom",
+    "spi.s3.d": "Tap F12 at boot, pick the USB, choose Try Ubuntu — not Install. Phone USB tethering is the easiest network, then two commands.",
+    "spi.s4.t": "Identify the chip first",
+    "spi.s4.d": "This probes without reading or writing. You want to see the chip size and the BIOS region range — that proves the path works.",
+    "spi.s4.n": "A healthy run prints Found … (32768 kB, SPI) and FREG1: BIOS region is read-write. The SMM protection warnings above it are normal on Dell machines.",
+    "spi.s5.t": "Read the whole chip",
+    "spi.s5.d": "There is no -w in this command, so nothing can be written. flashrom does not recognise this machine's descriptor and falls back to a full 32MB read — that is expected.",
+    "spi.s6.t": "Slice out the 16MB BIOS region",
+    "spi.s6.d": "The BIOS region starts at 0x1000000 and is 16MB long. The first 16MB is ME and descriptors, useless for analysis.",
+    "spi.s6.n": "The second command verifies: after sixteen 00 bytes you should see 8d 2b f1 ff 96 76 8b 4c…, the NVRAM firmware volume GUID. That confirms the offset.",
+    "spi.s7.t": "Carry the file out",
+    "spi.s7.d": "The live session forgets everything on reboot. Mount a second stick, copy just this one file, unmount, then power off.",
+    "spi.warn.t": "If something goes wrong",
+    "spi.warn.d": "Reading writes nothing, so it should be safe. If a power loss or a pulled drive leaves the machine unhappy, recover with a FAT32 USB holding BIOS_IMG.rcv: hold Ctrl+Esc while connecting power, then flash from the recovery screen.",
+    "spi.th1": "Error",
+    "spi.th2": "Use this instead",
+    "spi.e1.a": "BIOS region is not readable",
+    "spi.e1.b": "Could not mmap",
+    "spi.e1.c": "Add iomem=relaxed to the kernel command line",
+    "spi.e1.d": "No chip found / all 0xFF",
+    "spi.e1.e": "Confirm Secure Boot is off, try another USB port",
+
+    /* ---- ifr ---- */
+    "ifr.eyebrow": "04 / ANALYSIS",
+    "ifr.title": "Find the offsets inside",
+    "ifr.desc": "The image is packed: the Setup module sits compressed inside a firmware volume, and plain-text search finds nothing. You have to unpack, locate and export before any offset appears.",
+    "ifr.s1.t": "Two tools",
+    "ifr.s1.d": "UEFIExtract unpacks the volumes; IFRExtractor-RS turns the HII forms into readable text. Both are portable command-line builds.",
+    "ifr.s2.t": "Unpack the 16MB image fully",
+    "ifr.s2.d": "Compressed sections get decompressed automatically — that is the whole point, because only then does the Setup text become searchable.",
+    "ifr.s3.t": "Locate the Setup module",
+    "ifr.s3.d": "Do not guess by name. Search the variable GUID; the hit is Setup's PE32 section. Confirm with the SaSetup string.",
+    "ifr.s4.t": "Export the IFR",
+    "ifr.s4.d": "Run it inside the module directory; it writes body.bin.1.0.en-US.uefi.ifr.txt.",
+    "ifr.s5.t": "Read it: VarOffset is the address",
+    "ifr.s5.d": "Every option carries VarStoreId, VarOffset, Size and Min/Max. The VarStoreId tells you which variable it belongs to: 2 is SaSetup, 3 is CpuSetup.",
+    "ifr.s5.n": "That is the whole trick: VarOffset is what you pass to setup_var, and Max is the range — anything outside it is rejected outright, which is exactly why that 0x03 byte refused to change.",
+    "ifr.trap.t": "Three traps worth knowing",
+    "ifr.trap.1": "Finding no tCL or Gear in plain text is normal: they live in compressed sections",
+    "ifr.trap.2": "An image can hold several Setup modules: trust the SaSetup GUID, not the module name",
+    "ifr.trap.3": "An image extracted from the update exe has no DXE volume and yields no IFR — always dump locally",
 
     "hx.k": "verified timings",
     "hx.k2": "hardware",
