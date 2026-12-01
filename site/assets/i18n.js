@@ -228,7 +228,14 @@ const I18N = {
     "cu.next.1": "用任务计划程序让 ThrottleStop 以最高权限开机自启，否则重启即失效",
     "cu.next.2": "TPL 窗口能读到 Dell 实际给的 PL1 / PL2，可作为要不要抬功耗墙的依据",
     "cu.next.3": "11800H 个体差异大，多数落在 −80 ~ −120mV，没有通用最优值",
-    "cu.foot": "← 返回内存时序"
+    "cu.foot": "← 返回内存时序",
+
+    /* ---- toolkit / figures ---- */
+    "fig.home": "视觉配图 · AI 生成",
+    "fig.cpu": "视觉配图 · AI 生成",
+    "pack.title": "完整工具盘，一次拿走",
+    "pack.desc": "含 UEFI Shell 引导、setup_var、RU.efi 与三个脚本。解压到 FAT32 U 盘根目录即可用，不用再逐个下载。",
+    "pack.btn": "下载打包文件"
   },
 
   en: {
@@ -449,6 +456,12 @@ const I18N = {
     "cu.next.1": "Add ThrottleStop to Task Scheduler with highest privileges, or the offset dies on reboot",
     "cu.next.2": "The TPL window reports the PL1 / PL2 Dell actually grants — use it to decide whether raising the wall is worth it",
     "cu.next.3": "Silicon varies; most 11800H land between −80 and −120mV, there is no universal best value",
-    "cu.foot": "← Back to memory timings"
+    "cu.foot": "← Back to memory timings",
+
+    "fig.home": "Illustrative visual · AI generated",
+    "fig.cpu": "Illustrative visual · AI generated",
+    "pack.title": "The whole toolkit, one file",
+    "pack.desc": "Ships the UEFI Shell, setup_var, RU.efi and all three scripts. Unzip to the root of a FAT32 USB drive — no per-file downloads.",
+    "pack.btn": "Download the zip"
   }
 };
