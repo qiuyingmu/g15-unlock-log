@@ -129,8 +129,8 @@
 
   /* ---------------- active nav link ---------------- */
   var links = document.querySelectorAll("[data-nav]");
-  var sections = ["result", "method", "params", "scripts", "notes"]
-    .map(function (id) { return document.getElementById(id); })
+  var sections = Array.prototype.map
+    .call(links, function (a) { return document.getElementById(a.getAttribute("data-nav")); })
     .filter(Boolean);
 
   if ("IntersectionObserver" in window) {
@@ -208,6 +208,30 @@
         });
       }
     }, { passive: true });
+  }
+
+  /* ---------------- undervolt calculator ---------------- */
+  var slider = document.getElementById("mv");
+  if (slider) {
+    var mvOut = document.getElementById("calcMv");
+    var hexOut = document.getElementById("calcHex");
+
+    var toHex = function (v) {
+      var h = v.toString(16).toUpperCase();
+      return "0x" + (h.length < 2 ? "0" + h : h);
+    };
+
+    var paint = function () {
+      var v = parseInt(slider.value, 10);
+      var min = parseInt(slider.min, 10);
+      var max = parseInt(slider.max, 10);
+      mvOut.textContent = v;
+      hexOut.textContent = toHex(v);
+      slider.style.setProperty("--p", ((v - min) / (max - min)) * 100 + "%");
+    };
+
+    slider.addEventListener("input", paint);
+    paint();
   }
 
   /* ---------------- boot ---------------- */
