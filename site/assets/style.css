@@ -216,6 +216,25 @@ body.has-pointer .bg-cursor { opacity: 1; }
   transition: transform 0.42s var(--ease), width 0.42s var(--ease);
 }
 
+/* ---------- github entry ---------- */
+.gh {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-left: 2px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  color: var(--tx-3);
+  transition: color 0.28s var(--ease-2), border-color 0.28s var(--ease-2), background 0.28s var(--ease-2);
+}
+.gh:hover {
+  color: var(--tx);
+  border-color: var(--line-2);
+  background: rgba(255, 255, 255, 0.05);
+}
+.gh svg { width: 14px; height: 14px; }
+
 /* ---------- layout ---------- */
 .wrap {
   position: relative;
@@ -657,6 +676,7 @@ footer {
 @media (max-width: 900px) {
   .nav-links { display: none; }
   .nav-inner { gap: 12px; justify-content: space-between; }
+  .gh { margin-left: auto; }
   .stats { grid-template-columns: 1fr 1fr; }
   .stat { border-right: 0; padding: 20px 0; }
   .stat:nth-child(odd) { border-right: 1px solid var(--line); padding-right: 20px; }
