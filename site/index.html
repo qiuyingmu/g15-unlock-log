@@ -14,7 +14,7 @@
 (function () {
   try {
     var t = localStorage.getItem("g15-theme");
-    if (t === "dark") document.documentElement.setAttribute("data-theme", "dark");
+    if (t === "light") document.documentElement.setAttribute("data-theme", "light");
   } catch (e) {}
 })();
 </script>
@@ -36,15 +36,6 @@
       <span class="brand-dot"></span>
       G15<span><em> / </em>5511</span>
     </a>
-    <div class="nav-links">
-      <a href="#result" data-nav="result" data-i18n="nav.result">实测</a>
-      <a href="#method" data-nav="method" data-i18n="nav.method">方法</a>
-      <a href="#spi" data-nav="spi ifr" data-i18n="nav.fw">固件</a>
-      <a href="#params" data-nav="params" data-i18n="nav.params">参数</a>
-      <a href="#scripts" data-nav="scripts" data-i18n="nav.scripts">脚本</a>
-      <a href="#why" data-nav="why" data-i18n="nav.uv">降压</a>
-      <a href="#notes" data-nav="notes" data-i18n="nav.notes">注意</a>
-    </div>
     <div class="lang" id="lang">
       <span class="lang-pill" id="langPill" aria-hidden="true"></span>
       <button type="button" data-lang-btn="zh" class="on">中</button>
@@ -146,6 +137,7 @@
   </div>
 
   <!-- ========== RESULT ========== -->
+<div class="pane on" data-pane="result">
   <section id="result" data-num="01">
     <div class="wrap">
       <div class="sec-head reveal">
@@ -228,8 +220,8 @@
       </p>
     </div>
   </section>
-
-  <!-- ========== METHOD ========== -->
+  </div>
+<div class="pane" data-pane="method">
   <section id="method" class="alt" data-num="02">
     <div class="wrap">
       <div class="sec-head reveal">
@@ -284,9 +276,8 @@ reset -s</div>
       </div>
     </div>
   </section>
-
-
-  <!-- ========== SPI DUMP ========== -->
+  </div>
+<div class="pane" data-pane="firmware">
   <section id="spi" data-num="03">
     <div class="wrap">
       <div class="sec-head reveal">
@@ -367,7 +358,6 @@ sudo umount /mnt/u</div>
     </div>
   </section>
 
-  <!-- ========== IFR ========== -->
   <section id="ifr" class="alt" data-num="04">
     <div class="wrap">
       <div class="sec-head reveal">
@@ -489,8 +479,8 @@ One Of: tCL, VarStoreInfo (VarOffset/VarName): <span class="a">0x10</span>, VarS
 
     </div>
   </section>
-
-  <!-- ========== PARAMS ========== -->
+  </div>
+<div class="pane" data-pane="params">
   <section id="params" data-num="05">
     <div class="wrap">
       <div class="sec-head reveal">
@@ -571,8 +561,8 @@ One Of: tCL, VarStoreInfo (VarOffset/VarName): <span class="a">0x10</span>, VarS
       </div>
     </div>
   </section>
-
-  <!-- ========== SCRIPTS ========== -->
+  </div>
+<div class="pane" data-pane="scripts">
   <section id="scripts" class="alt" data-num="06">
     <div class="wrap">
       <div class="sec-head reveal">
@@ -638,9 +628,8 @@ One Of: tCL, VarStoreInfo (VarOffset/VarName): <span class="a">0x10</span>, VarS
       </div>
     </div>
   </section>
-
-  <!-- ========== UNDERVOLT ========== -->
-
+  </div>
+<div class="pane" data-pane="uv">
   <section id="why" data-num="07">
     <div class="wrap">
       <div class="sec-head reveal">
@@ -837,8 +826,8 @@ setup_var.efi CpuSetup:0x13C=0x00</div>
       </div>
     </div>
   </section>
-
-  <!-- ========== NOTES ========== -->
+  </div>
+<div class="pane" data-pane="notes">
   <section id="notes" data-num="11">
     <div class="wrap">
       <div class="sec-head reveal">
@@ -908,6 +897,19 @@ setup_var.efi CpuSetup:0x13C=0x00</div>
       </div>
     </div>
   </section>
+  </div>
+  <div class="rail">
+    <nav class="rail-inner" aria-label="Sections">
+      <button type="button" data-tab="result" class="on" data-i18n="nav.result">实测</button>
+      <button type="button" data-tab="method" data-i18n="nav.method">方法</button>
+      <button type="button" data-tab="firmware" data-i18n="nav.fw">固件</button>
+      <button type="button" data-tab="params" data-i18n="nav.params">参数</button>
+      <button type="button" data-tab="scripts" data-i18n="nav.scripts">脚本</button>
+      <button type="button" data-tab="uv" data-i18n="nav.uv">降压</button>
+      <button type="button" data-tab="notes" data-i18n="nav.notes">注意</button>
+    </nav>
+  </div>
+
 
 </main>
 
