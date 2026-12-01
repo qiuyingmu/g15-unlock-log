@@ -7,6 +7,7 @@ const I18N = {
     "nav.method": "方法",
     "nav.params": "参数",
     "nav.scripts": "脚本",
+    "nav.uv": "降压",
     "nav.notes": "注意",
 
     /* hero */
@@ -126,7 +127,7 @@ const I18N = {
     "sc.3.d": "微码 Undervolt Protection 拦路时的兜底方案，直接写电压偏移字段。",
 
     /* notes */
-    "notes.eyebrow": "05 / 注意",
+    "notes.eyebrow": "09 / 注意",
     "notes.title": "踩过的坑",
     "notes.desc": "这几条能省掉一整晚的无效尝试。",
     "n1.t": "更新包里没有 Setup",
@@ -173,7 +174,7 @@ const I18N = {
     "cu.cta1": "直接看调压",
     "cu.cta2": "下载工具包",
 
-    "cu.why.eyebrow": "01 / 原理",
+    "cu.why.eyebrow": "05 / 原理",
     "cu.why.title": "降压不等于降频",
     "cu.why.desc": "功耗大致按 P ≈ C × V² × f 变化。电压降 10%，动态功耗降约 19%；而频率没动，所以性能也没动。",
     "cu.c1.t": "温度",
@@ -183,13 +184,13 @@ const I18N = {
     "cu.c3.t": "噪音与续航",
     "cu.c3.d": "发热少了风扇转速自然下来；轻载场景省 2~5W，实测续航能多 10~20%。",
 
-    "cu.ul.eyebrow": "02 / 解锁",
+    "cu.ul.eyebrow": "06 / 解锁",
     "cu.ul.title": "三个开关，一次性打开",
     "cu.ul.desc": "只解 CFG Lock 是不够的。11 代还有一道 Overclocking Lock，它挡着 FLEX_RATIO，电压 MSR 照样写不进去。",
     "cu.th.change": "默认 → 目标",
     "cu.back": "返回全部脚本",
 
-    "cu.tn.eyebrow": "03 / 调压",
+    "cu.tn.eyebrow": "07 / 调压",
     "cu.tn.title": "ThrottleStop 四步",
     "cu.tn.desc": "软件调的好处是即时生效、即时回退。先在这里找到稳定点，再考虑要不要写进 BIOS 固化。",
     "cu.s1.t": "以管理员身份运行，打开 FIVR",
@@ -204,7 +205,7 @@ const I18N = {
     "cu.calc.label": "换算 / 直接写寄存器时用",
     "cu.calc.hint": "0 表示关闭降压。硬写只在 ThrottleStop 被 Undervolt Protection 拦住时才用。",
 
-    "cu.vf.eyebrow": "04 / 判定",
+    "cu.vf.eyebrow": "08 / 判定",
     "cu.vf.title": "三种现象，三种结论",
     "cu.vf.desc": "Apply 之后先别急着跑测试，看一眼数值就知道有没有真的吃进去。",
     "cu.vf.h1": "现象",
@@ -248,6 +249,7 @@ const I18N = {
     "nav.method": "Method",
     "nav.params": "Registers",
     "nav.scripts": "Scripts",
+    "nav.uv": "Undervolt",
     "nav.notes": "Caveats",
 
     "hero.eyebrow": "UNLOCK LOG · DELL G15 5511",
@@ -361,7 +363,7 @@ const I18N = {
     "sc.3.t": "Hard voltage write",
     "sc.3.d": "Fallback when the microcode's Undervolt Protection blocks the MSR path.",
 
-    "notes.eyebrow": "05 / CAVEATS",
+    "notes.eyebrow": "09 / CAVEATS",
     "notes.title": "What actually bit us",
     "notes.desc": "These six save an entire evening of dead ends.",
     "n1.t": "The update package has no Setup",
@@ -406,7 +408,7 @@ const I18N = {
     "cu.cta1": "Jump to tuning",
     "cu.cta2": "Get the toolkit",
 
-    "cu.why.eyebrow": "01 / THEORY",
+    "cu.why.eyebrow": "05 / THEORY",
     "cu.why.title": "Undervolting is not downclocking",
     "cu.why.desc": "Power scales roughly as P ≈ C × V² × f. Cutting voltage 10% removes about 19% of dynamic power — the clock is untouched, so performance is untouched.",
     "cu.c1.t": "Temperature",
@@ -416,13 +418,13 @@ const I18N = {
     "cu.c3.t": "Noise and battery",
     "cu.c3.d": "Less heat means lower fan speed; 2~5W saved at idle, which measured out to 10~20% more runtime.",
 
-    "cu.ul.eyebrow": "02 / UNLOCK",
+    "cu.ul.eyebrow": "06 / UNLOCK",
     "cu.ul.title": "Three switches, one pass",
     "cu.ul.desc": "Clearing CFG Lock alone is not enough. Tiger Lake has a second Overclocking Lock guarding FLEX_RATIO — the voltage MSR stays unwritable.",
     "cu.th.change": "Default → Target",
     "cu.back": "All scripts",
 
-    "cu.tn.eyebrow": "03 / TUNE",
+    "cu.tn.eyebrow": "07 / TUNE",
     "cu.tn.title": "Four steps in ThrottleStop",
     "cu.tn.desc": "The point of doing it in software is instant apply and instant revert. Find the stable point here before committing anything to the BIOS.",
     "cu.s1.t": "Run as administrator, open FIVR",
@@ -437,7 +439,7 @@ const I18N = {
     "cu.calc.label": "Conversion / for writing the register directly",
     "cu.calc.hint": "0 disables the offset. Hard-writing is only for when Undervolt Protection blocks ThrottleStop.",
 
-    "cu.vf.eyebrow": "04 / VERIFY",
+    "cu.vf.eyebrow": "08 / VERIFY",
     "cu.vf.title": "Three symptoms, three verdicts",
     "cu.vf.desc": "Do not start benchmarking yet — one look at the number tells you whether it actually took.",
     "cu.vf.h1": "Symptom",
