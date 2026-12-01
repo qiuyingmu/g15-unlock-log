@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>G15 5511 · 内存时序解锁记录</title>
+<meta name="description" content="DELL G15 5511 (11800H / RTX 3060) BIOS 1.45.0 下手动解锁 Gear 1 与 CL18-19-19-38 / tRFC 460 的完整偏移表、脚本与实测结果。">
+<meta property="og:title" content="G15 5511 · 内存时序解锁记录">
+<meta property="og:description" content="从 SPI 固件解析 SaSetup 真实偏移，写入 Gear 1 与 18-19-19-38 / tRFC 460。">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0b0c'/%3E%3Crect x='13' y='13' width='6' height='6' fill='%23cf6a4f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="bg-layer" aria-hidden="true">
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+  <div class="bg-cursor"></div>
+</div>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <span class="brand-dot"></span>
+      G15<span><em> / </em>5511</span>
+    </a>
+    <div class="nav-links">
+      <a href="#result" data-nav="result" data-i18n="nav.result">实测</a>
+      <a href="#method" data-nav="method" data-i18n="nav.method">方法</a>
+      <a href="#params" data-nav="params" data-i18n="nav.params">参数</a>
+      <a href="#scripts" data-nav="scripts" data-i18n="nav.scripts">脚本</a>
+      <a href="#notes" data-nav="notes" data-i18n="nav.notes">注意</a>
+    </div>
+    <div class="lang" id="lang">
+      <span class="lang-pill" id="langPill" aria-hidden="true"></span>
+      <button type="button" data-lang-btn="zh" class="on">中</button>
+      <button type="button" data-lang-btn="en">EN</button>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+
+  <!-- ========== HERO ========== -->
+  <header class="hero">
+    <div class="wrap hero-inner">
+      <p class="eyebrow hero-anim" style="--d:0" data-i18n="hero.eyebrow">解锁记录 · DELL G15 5511</p>
+      <h1 class="hero-anim" style="--d:1">
+        <span data-i18n="hero.t1">把藏在固件里的</span>
+        <span class="l2"><span class="mark" data-i18n="hero.t2">内存时序</span><span class="dim" data-i18n="hero.t3">改回来</span></span>
+      </h1>
+      <p class="hero-desc hero-anim" style="--d:2" data-i18n="hero.desc">
+        从本机 SPI 闪存读出完整固件，解析 SaSetup 的真实偏移，再用 setup_var 写入 Gear 1 与 18-19-19-38 / tRFC 460。全程只读优先、可回滚、可复现。
+      </p>
+      <div class="hero-meta hero-anim" style="--d:3">
+        <span data-i18n="hero.meta1">i7-11800H + RTX 3060</span>
+        <span data-i18n="hero.meta2">BIOS 1.45.0</span>
+        <span class="ok" data-i18n="hero.meta3">验证通过 · 2026-11-30</span>
+      </div>
+      <div class="cta-row hero-anim" style="--d:4">
+        <a class="btn primary" href="#result">
+          <span data-i18n="hero.cta1">查看实测结果</span>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+        <a class="btn" href="#scripts">
+          <span data-i18n="hero.cta2">下载脚本</span>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M5 8l3 3 3-3M3 13h10"/></svg>
+        </a>
+      </div>
+
+      <div class="stats hero-anim" style="--d:5">
+        <div class="stat">
+          <div class="stat-k" data-i18n="stat.1k">SaSetup 变量长度</div>
+          <div class="stat-v">0x44C</div>
+        </div>
+        <div class="stat">
+          <div class="stat-k" data-i18n="stat.2k">最终时序</div>
+          <div class="stat-v">18-19-19-38</div>
+        </div>
+        <div class="stat">
+          <div class="stat-k" data-i18n="stat.3k">tRFC（JEDEC 为 560）</div>
+          <div class="stat-v">460</div>
+        </div>
+        <div class="stat">
+          <div class="stat-k" data-i18n="stat.4k">冷启动次数</div>
+          <div class="stat-v">2<small>×</small></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== RESULT ========== -->
+  <section id="result">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow" data-i18n="result.eyebrow">01 / 实测</p>
+        <h2 data-i18n="result.title">HWiNFO 读数已对齐目标</h2>
+        <p data-i18n="result.desc">写入后连续两次冷启动，使 MRC 重新训练内存。以下为训练完成后的实际读数，而非写入值。</p>
+      </div>
+
+      <div class="tbl-wrap reveal" style="--d:1">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="th.item">项目</th>
+              <th class="mono" data-i18n="th.target">目标</th>
+              <th class="mono" data-i18n="th.actual">实测</th>
+              <th data-i18n="th.state">状态</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="strong" data-i18n="r.gear">Gear 模式</td>
+              <td class="mono" data-i18n="v.1">Gear 1</td>
+              <td class="mono strong">1</td>
+              <td><span class="tick">●</span></td>
+            </tr>
+            <tr>
+              <td class="strong" data-i18n="r.cl">tCL · 首命令延迟</td>
+              <td class="mono">18</td>
+              <td class="mono strong">18</td>
+              <td><span class="tick">●</span></td>
+            </tr>
+            <tr>
+              <td class="strong" data-i18n="r.rcd">tRCD · 行地址到列地址</td>
+              <td class="mono">19</td>
+              <td class="mono strong">19</td>
+              <td><span class="tick">●</span></td>
+            </tr>
+            <tr>
+              <td class="strong" data-i18n="r.rp">tRP · 预充电</td>
+              <td class="mono">19</td>
+              <td class="mono strong">19</td>
+              <td><span class="tick">●</span></td>
+            </tr>
+            <tr>
+              <td class="strong" data-i18n="r.ras">tRAS · 行激活到预充电</td>
+              <td class="mono">38</td>
+              <td class="mono strong">38</td>
+              <td><span class="tick">●</span></td>
+            </tr>
+            <tr>
+              <td class="strong" data-i18n="r.rc">tRC · 行周期</td>
+              <td class="mono"><span class="dash">—</span></td>
+              <td class="mono strong">57</td>
+              <td><span class="tick">●</span></td>
+            </tr>
+            <tr>
+              <td class="strong" data-i18n="r.rfc">tRFC · 刷新周期</td>
+              <td class="mono">460</td>
+              <td class="mono strong">460</td>
+              <td><span class="tick">●</span></td>
+            </tr>
+            <tr>
+              <td class="strong" data-i18n="r.cr">Command Rate</td>
+              <td class="mono">1T</td>
+              <td class="mono strong">1T</td>
+              <td><span class="tick">●</span></td>
+            </tr>
+            <tr>
+              <td class="strong" data-i18n="r.freq">内存频率</td>
+              <td class="mono">1600 MHz</td>
+              <td class="mono strong">1596.1 MHz</td>
+              <td><span class="tick">●</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="reveal" style="--d:2; margin:20px 0 0; color:var(--tx-3); font-size:13.5px;" data-i18n="result.note">
+        tRC 自动落到 57（= tRAS 38 + tRP 19），说明这组参数是被 MRC 真实训练出来的，而不是残留缓存。
+      </p>
+    </div>
+  </section>
+
+  <!-- ========== METHOD ========== -->
+  <section id="method">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow" data-i18n="method.eyebrow">02 / 方法</p>
+        <h2 data-i18n="method.title">四步走完，不需要试错</h2>
+        <p data-i18n="method.desc">关键是「拿到本机固件」而不仅仅是更新包 —— Dell 的更新 exe 里不含 DXE 卷，Setup 只存在于机器的闪存上。</p>
+      </div>
+
+      <div class="steps">
+        <div class="step reveal" style="--d:0">
+          <div class="step-n">01</div>
+          <div>
+            <h4 data-i18n="s1.t">读出固件</h4>
+            <p data-i18n="s1.d">Ubuntu Live 下用 flashrom 只读整个 SPI。命令里没有 -w，物理上不会写入任何东西。</p>
+            <div class="code"><button class="copy" aria-label="copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5V3.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg></button><span class="c"># 只读，BIOS 区 16MB</span>
+sudo flashrom -p <span class="a">internal:laptop=force_I_want_a_brick</span> \
+              --ifd -i bios -r bios.rom</div>
+          </div>
+        </div>
+
+        <div class="step reveal" style="--d:1">
+          <div class="step-n">02</div>
+          <div>
+            <h4 data-i18n="s2.t">展开镜像</h4>
+            <p data-i18n="s2.d">UEFIExtract 完整展开 16MB BIOS 区，压缩节会被自动解压，这才是能搜到 Setup 的形态。</p>
+            <div class="code"><button class="copy" aria-label="copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5V3.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg></button>uefiextract bios.rom all</div>
+          </div>
+        </div>
+
+        <div class="step reveal" style="--d:2">
+          <div class="step-n">03</div>
+          <div>
+            <h4 data-i18n="s3.t">导出 IFR</h4>
+            <p data-i18n="s3.d">从 Setup 模块的 PE32 节里用 IFRExtractor-RS 转成文本，每个选项的 VarOffset / Size / Min-Max 都在里面。</p>
+            <div class="code"><button class="copy" aria-label="copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5V3.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg></button>ifrextractor <span class="a">body.bin</span> all</div>
+          </div>
+        </div>
+
+        <div class="step reveal" style="--d:3">
+          <div class="step-n">04</div>
+          <div>
+            <h4 data-i18n="s4.t">写入并冷启动</h4>
+            <p data-i18n="s4.d">setup_var 按「变量名:偏移=值」写入，比盲改字节安全；写完全关机再开机两次，让 MRC 重训。</p>
+            <div class="code"><button class="copy" aria-label="copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5V3.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg></button>setup_var.efi <span class="a">SaSetup</span>:0x10=0x12
+setup_var.efi <span class="a">SaSetup</span>:0x14=0x26
+setup_var.efi <span class="a">SaSetup</span>:0x16=0x13
+setup_var.efi <span class="a">SaSetup</span>:0x19=0xCC
+setup_var.efi <span class="a">SaSetup</span>:0x1A=0x01
+reset -s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PARAMS ========== -->
+  <section id="params">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow" data-i18n="params.eyebrow">03 / 参数</p>
+        <h2 data-i18n="params.title">偏移表与取值范围</h2>
+        <p data-i18n="params.desc">全部字段来自本机固件的 IFR 文本。SaSetup 的 GUID 为 72C5E28C-7783-43A1-8767-FAD73FCCAFA4，Size 0x44C。</p>
+      </div>
+
+      <div class="reveal" style="--d:1">
+        <div class="tabs" id="tabs">
+          <button type="button" data-tab="mem" class="on" data-i18n="tab.mem">内存时序 · SaSetup</button>
+          <button type="button" data-tab="cpu" data-i18n="tab.cpu">超频与降压 · CpuSetup</button>
+        </div>
+
+        <div class="tab-panel on" data-panel="mem">
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th class="mono" data-i18n="p.offset">偏移</th>
+                  <th data-i18n="p.field">字段</th>
+                  <th class="mono" data-i18n="p.size">字节</th>
+                  <th class="mono" data-i18n="p.max">上限</th>
+                  <th class="mono" data-i18n="p.value">目标值</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="mono">0x0E</td><td class="strong" data-i18n="f.ratio">内存倍频（× 133MHz ≈ 3200）</td><td class="mono">1</td><td class="mono">0x54</td><td class="mono"><span class="tag">0x18</span></td></tr>
+                <tr><td class="mono">0x10</td><td class="strong" data-i18n="f.cl">首命令延迟 tCL</td><td class="mono">1</td><td class="mono">40</td><td class="mono"><span class="tag">0x12</span></td></tr>
+                <tr><td class="mono">0x11</td><td class="strong" data-i18n="f.cwl">写延迟 tCWL</td><td class="mono">1</td><td class="mono">35</td><td class="mono"><span class="tag">0x10</span></td></tr>
+                <tr><td class="mono">0x12</td><td class="strong" data-i18n="f.faw">四激活窗口 tFAW</td><td class="mono">2</td><td class="mono">0x7F</td><td class="mono"><span class="dash">—</span></td></tr>
+                <tr><td class="mono">0x14</td><td class="strong" data-i18n="f.ras">行激活时间 tRAS</td><td class="mono">2</td><td class="mono">100</td><td class="mono"><span class="tag">0x26</span></td></tr>
+                <tr><td class="mono">0x16</td><td class="strong" data-i18n="f.rcd">行地址 / 预充电共用</td><td class="mono">1</td><td class="mono">63</td><td class="mono"><span class="tag">0x13</span></td></tr>
+                <tr><td class="mono">0x17</td><td class="strong" data-i18n="f.refi">刷新间隔 tREFI</td><td class="mono">2</td><td class="mono">0xFFFF</td><td class="mono"><span class="dash">—</span></td></tr>
+                <tr><td class="mono">0x19</td><td class="strong" data-i18n="f.rfc">刷新周期 tRFC（16 位小端）</td><td class="mono">2</td><td class="mono">1023</td><td class="mono"><span class="tag">0x01CC</span></td></tr>
+                <tr><td class="mono">0x1B</td><td class="strong" data-i18n="f.rrd">行到行延迟 tRRD</td><td class="mono">1</td><td class="mono">0x1F</td><td class="mono"><span class="dash">—</span></td></tr>
+                <tr><td class="mono">0x1C</td><td class="strong" data-i18n="f.rtp">读到预充电 tRTP</td><td class="mono">1</td><td class="mono">0x10</td><td class="mono"><span class="dash">—</span></td></tr>
+                <tr><td class="mono">0x1D</td><td class="strong" data-i18n="f.wr">写恢复 tWR</td><td class="mono">1</td><td class="mono">0x2C</td><td class="mono"><span class="dash">—</span></td></tr>
+                <tr><td class="mono">0x1E</td><td class="strong" data-i18n="f.wtr">写到读 tWTR</td><td class="mono">1</td><td class="mono">0x1C</td><td class="mono"><span class="dash">—</span></td></tr>
+                <tr><td class="mono">0x1F</td><td class="strong" data-i18n="f.nmode">命令模式 NMode</td><td class="mono">1</td><td class="mono">2</td><td class="mono"><span class="dash">—</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="cpu">
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th class="mono" data-i18n="p.offset">偏移</th>
+                  <th data-i18n="p.field">字段</th>
+                  <th class="mono" data-i18n="p.value">目标值</th>
+                  <th data-i18n="p.note">说明</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="mono">0x135</td><td class="strong">OverClocking Feature</td><td class="mono"><span class="tag">0 → 1</span></td><td data-i18n="c.135">性能菜单总开关</td></tr>
+                <tr><td class="mono">0x43</td><td class="strong">CFG Lock</td><td class="mono"><span class="tag">1 → 0</span></td><td data-i18n="c.43">解锁 MSR 0xE2，软件调压前提</td></tr>
+                <tr><td class="mono">0xDF</td><td class="strong">Overclocking Lock</td><td class="mono"><span class="tag">1 → 0</span></td><td data-i18n="c.df">解锁 FLEX_RATIO，解除电压锁定</td></tr>
+                <tr><td class="mono">0x137</td><td class="strong">Core Max OC Ratio</td><td class="mono">≤ 120</td><td data-i18n="c.137">核心倍频上限（非 K 型号无效）</td></tr>
+                <tr><td class="mono">0x13B</td><td class="strong">Core Voltage Offset</td><td class="mono"><span class="tag">0x32</span> = 50mV</td><td data-i18n="c.13b">核心电压偏移，单位 mV</td></tr>
+                <tr><td class="mono">0x13D</td><td class="strong">Offset Prefix</td><td class="mono"><span class="tag">1</span></td><td data-i18n="c.13d">偏移方向：0 = 加，1 = 减</td></tr>
+                <tr><td class="mono">0x1EC</td><td class="strong">GT OverClocking Frequency</td><td class="mono"><span class="dash">—</span></td><td data-i18n="c.1ec">核显频率，步进 50MHz</td></tr>
+                <tr><td class="mono">0x1E6</td><td class="strong">Uncore Voltage Offset</td><td class="mono"><span class="dash">—</span></td><td data-i18n="c.1e6">非核心电压偏移</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout reveal" style="--d:2; margin-top:22px;">
+        <p style="margin:0;" data-i18n="params.note">0x03–0x04 是 16 位的内存电压（单位 mV，0x04B0 = 1200mV）。单写 0x03 = 0xB0 会得到 176mV 这个非法值，所以固件直接拒绝 —— 这就是当年「只有它改不动」的原因。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SCRIPTS ========== -->
+  <section id="scripts">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow" data-i18n="scripts.eyebrow">04 / 脚本</p>
+        <h2 data-i18n="scripts.title">三个脚本，各自独立</h2>
+        <p data-i18n="scripts.desc">全部为手动触发，插盘开机不会自动执行任何写入。放进工具盘根目录即可。</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card dl reveal" style="--d:0">
+          <div class="dl-top">
+            <span class="dl-name">mem-set.nsh</span>
+            <span class="dl-size">830 B</span>
+          </div>
+          <h3 data-i18n="sc.1.t">内存设置</h3>
+          <p data-i18n="sc.1.d">Gear 1 与 18-19-19-38 / tRFC 460 的完整写入序列，含读回校验。</p>
+          <a class="dl-btn" href="downloads/mem-set.nsh" download>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M5 8l3 3 3-3M3 13h10"/></svg>
+            <span data-i18n="dl.download">下载</span>
+          </a>
+        </div>
+
+        <div class="card dl reveal" style="--d:1">
+          <div class="dl-top">
+            <span class="dl-name">unlock-uv.nsh</span>
+            <span class="dl-size">556 B</span>
+          </div>
+          <h3 data-i18n="sc.2.t">解锁降压</h3>
+          <p data-i18n="sc.2.d">一次性打开 CFG Lock、Overclocking Lock 与性能菜单，供 ThrottleStop 调节。</p>
+          <a class="dl-btn" href="downloads/unlock-uv.nsh" download>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M5 8l3 3 3-3M3 13h10"/></svg>
+            <span data-i18n="dl.download">下载</span>
+          </a>
+        </div>
+
+        <div class="card dl reveal" style="--d:2">
+          <div class="dl-top">
+            <span class="dl-name">cpu-uv.nsh</span>
+            <span class="dl-size">776 B</span>
+          </div>
+          <h3 data-i18n="sc.3.t">硬写电压</h3>
+          <p data-i18n="sc.3.d">微码 Undervolt Protection 拦路时的兜底方案，直接写电压偏移字段。</p>
+          <a class="dl-btn" href="downloads/cpu-uv.nsh" download>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M5 8l3 3 3-3M3 13h10"/></svg>
+            <span data-i18n="dl.download">下载</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== NOTES ========== -->
+  <section id="notes">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow" data-i18n="notes.eyebrow">05 / 注意</p>
+        <h2 data-i18n="notes.title">踩过的坑</h2>
+        <p data-i18n="notes.desc">这几条能省掉一整晚的无效尝试。</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="reveal" style="--d:0">
+          <div class="note">
+            <div class="note-i">01</div>
+            <div>
+              <h4 data-i18n="n1.t">更新包里没有 Setup</h4>
+              <p data-i18n="n1.d">从 Dell 更新 exe 解出的 17MB 镜像里，DXE driver 数量为 0 —— Setup 只在机器的闪存上。</p>
+            </div>
+          </div>
+          <div class="note">
+            <div class="note-i">02</div>
+            <div>
+              <h4 data-i18n="n2.t">32MB 整片要切片</h4>
+              <p data-i18n="n2.d">flashrom 认不出 Dell 的描述符时会退化成整片读取，BIOS 区从 0x1000000 开始，共 16MB。</p>
+            </div>
+          </div>
+          <div class="note">
+            <div class="note-i">03</div>
+            <div>
+              <h4 data-i18n="n3.t">明文搜不到任何字符串</h4>
+              <p data-i18n="n3.d">Setup 是压缩存放的，tCL / Gear 这类词在原始镜像里零命中，必须先解压再导 IFR。</p>
+            </div>
+          </div>
+        </div>
+        <div class="reveal" style="--d:1">
+          <div class="note">
+            <div class="note-i">04</div>
+            <div>
+              <h4 data-i18n="n4.t">单字节写多字节字段</h4>
+              <p data-i18n="n4.d">0x03 属于 16 位电压字段，单独写低字节会得到非法值，被固件拒绝。</p>
+            </div>
+          </div>
+          <div class="note">
+            <div class="note-i">05</div>
+            <div>
+              <h4 data-i18n="n5.t">Shell 脚本里的等号</h4>
+              <p data-i18n="n5.d">echo === 会被 UEFI Shell 当成参数解析并报错，分隔线改用 # 号。</p>
+            </div>
+          </div>
+          <div class="note">
+            <div class="note-i">06</div>
+            <div>
+              <h4 data-i18n="n6.t">startup.nsh 只认根目录</h4>
+              <p data-i18n="n6.d">放在 EFI\BOOT\ 里不会自动执行，且脚本内的程序路径也会失效。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout reveal" style="--d:2; margin-top:40px;">
+        <h3 data-i18n="cf.title">关于发布范围</h3>
+        <p data-i18n="cf.p1">本站只发布方法、偏移表与自写脚本。以下内容不公开，也不会公开：</p>
+        <ul>
+          <li data-i18n="cf.li1">本机 SPI 固件 dump（含 NVRAM 变量与设备指纹）</li>
+          <li data-i18n="cf.li2">Dell 官方 BIOS 更新包（版权物）</li>
+          <li data-i18n="cf.li3">第三方撰写的教程原文</li>
+        </ul>
+        <p style="margin-top:12px; margin-bottom:0;" data-i18n="cf.p2">写错电压或时序可能导致无法开机。所有操作请自行评估风险，并准备 BIOS Recovery U 盘。</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span data-i18n="foot.left">G15 5511 · 解锁记录</span>
+    <span>qiuyingmu.art/g15</span>
+    <span data-i18n="foot.right">静态站点 · 无外部依赖 · 无追踪</span>
+  </div>
+</footer>
+
+<script src="assets/i18n.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
