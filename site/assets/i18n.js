@@ -35,6 +35,7 @@ const I18N = {
       "写入后连续两次冷启动，使 MRC 重新训练内存。以下为训练完成后的实际读数，而非写入值。",
 
     "th.item": "项目",
+    "th.viz": "变化",
     "th.target": "目标",
     "th.actual": "实测",
     "th.state": "状态",
@@ -290,6 +291,16 @@ const I18N = {
     "ifr.trap.2": "镜像里可能有多套 Setup：认 SaSetup 的 GUID，而不是模块名字",
     "ifr.trap.3": "从更新 exe 里解出的镜像不含 DXE 卷，导不出 IFR —— 必须用本机 dump",
 
+    "tools.title": "配套工具",
+    "tools.desc": "全部免费、绿色免安装。带「本地」标记的已包含在工具盘整包里，不用单独下载。",
+    "tools.t1": "展开固件卷，解压压缩节",
+    "tools.t2": "把 HII 表单导出为文本",
+    "tools.t3": "制作 Ubuntu 启动盘",
+    "tools.t4": "Live 环境，中科大镜像",
+    "tools.t5": "按变量名与偏移写值",
+    "tools.t6": "BOOTX64.EFI 引导环境",
+    "tools.local": "本地",
+
     "hx.k": "实测时序",
     "hx.k2": "硬件",
     "hx.foot": "HWiNFO 读数 · 2026-11-30",
@@ -327,6 +338,7 @@ const I18N = {
       "Two cold boots after writing, so the MRC retrains memory. Everything below is measured after training, not the values we wrote.",
 
     "th.item": "Item",
+    "th.viz": "Change",
     "th.target": "Target",
     "th.actual": "Measured",
     "th.state": "State",
@@ -574,6 +586,16 @@ const I18N = {
     "ifr.trap.1": "Finding no tCL or Gear in plain text is normal: they live in compressed sections",
     "ifr.trap.2": "An image can hold several Setup modules: trust the SaSetup GUID, not the module name",
     "ifr.trap.3": "An image extracted from the update exe has no DXE volume and yields no IFR — always dump locally",
+
+    "tools.title": "Toolchain",
+    "tools.desc": "All free and portable. Items marked local already ship inside the toolkit zip.",
+    "tools.t1": "Unpack firmware volumes and compressed sections",
+    "tools.t2": "Export HII forms as readable text",
+    "tools.t3": "Write the Ubuntu installer to a USB stick",
+    "tools.t4": "Live environment, USTC mirror",
+    "tools.t5": "Write values by variable name and offset",
+    "tools.t6": "BOOTX64.EFI boot environment",
+    "tools.local": "local",
 
     "hx.k": "verified timings",
     "hx.k2": "hardware",
