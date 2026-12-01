@@ -49,7 +49,6 @@ const I18N = {
     "r.freq": "内存频率",
 
     "v.1": "Gear 1",
-    "v.ok": "通过",
 
     "result.note":
       "tRC 自动落到 57（= tRAS 38 + tRP 19），说明这组参数是被 MRC 真实训练出来的，而不是残留缓存。",
@@ -154,7 +153,82 @@ const I18N = {
 
     /* footer */
     "foot.left": "G15 5511 · 解锁记录",
-    "foot.right": "静态站点 · 无外部依赖 · 无追踪"
+    "foot.right": "静态站点 · 无外部依赖 · 无追踪",
+
+    /* ---- cpu undervolt page ---- */
+    "cu.more": "完整降压指南",
+    "cu.nav1": "原理",
+    "cu.nav2": "解锁",
+    "cu.nav3": "调压",
+    "cu.nav4": "判定",
+
+    "cu.eyebrow": "降压指南 · i7-11800H",
+    "cu.t1": "同样的频率，",
+    "cu.t2": "更低的电压",
+    "cu.desc":
+      "BIOS 只负责解锁，真正的电压在 Windows 里用 ThrottleStop 调。改错了点一下 Apply 就能回退，不用再回 Shell 重来一遍。",
+    "cu.meta1": "CpuSetup · VarStoreId 3",
+    "cu.meta2": "有效范围 ±500 mV",
+    "cu.meta3": "起始 −50 mV",
+    "cu.cta1": "直接看调压",
+    "cu.cta2": "下载解锁脚本",
+
+    "cu.why.eyebrow": "01 / 原理",
+    "cu.why.title": "降压不等于降频",
+    "cu.why.desc": "功耗大致按 P ≈ C × V² × f 变化。电压降 10%，动态功耗降约 19%；而频率没动，所以性能也没动。",
+    "cu.c1.t": "温度",
+    "cu.c1.d": "高负载下常见下降 8~12°C。11800H 在 G15 上满载很容易摸到 90°C，这一项最直观。",
+    "cu.c2.t": "持续频率",
+    "cu.c2.d": "同样的功耗墙里省出来的电，可以换 100~200MHz 的持续频率——这是降压唯一「提性能」的地方。",
+    "cu.c3.t": "噪音与续航",
+    "cu.c3.d": "发热少了风扇转速自然下来；轻载场景省 2~5W，实测续航能多 10~20%。",
+
+    "cu.ul.eyebrow": "02 / 解锁",
+    "cu.ul.title": "三个开关，一次性打开",
+    "cu.ul.desc": "只解 CFG Lock 是不够的。11 代还有一道 Overclocking Lock，它挡着 FLEX_RATIO，电压 MSR 照样写不进去。",
+    "cu.th.change": "默认 → 目标",
+    "cu.back": "返回全部脚本",
+
+    "cu.tn.eyebrow": "03 / 调压",
+    "cu.tn.title": "ThrottleStop 四步",
+    "cu.tn.desc": "软件调的好处是即时生效、即时回退。先在这里找到稳定点，再考虑要不要写进 BIOS 固化。",
+    "cu.s1.t": "以管理员身份运行，打开 FIVR",
+    "cu.s1.d": "解压到固定目录，不要放临时文件夹——它要在开机自启时被任务计划程序调用。",
+    "cu.s2.t": "勾选 Unlock Adjustable Voltage",
+    "cu.s2.d": "不勾这一项，下面的偏移滑块是灰的。这一步能点动，说明前面三个开关都解开了。",
+    "cu.s3.t": "Core 与 Cache 同时设 −50 mV",
+    "cu.s3.d": "两项必须相等，Cache 不能比 Core 更负。只改 Core 不改 Cache，多数时候不生效。",
+    "cu.s4.t": "Apply，然后盯住 Offset 数值",
+    "cu.s4.d": "显示 −50.0 且不反弹即为生效。跑一轮 Cinebench R23 十轮循环，稳就往下加一档。",
+
+    "cu.calc.label": "换算 / 直接写寄存器时用",
+    "cu.calc.hint": "0 表示关闭降压。硬写只在 ThrottleStop 被 Undervolt Protection 拦住时才用。",
+
+    "cu.vf.eyebrow": "04 / 判定",
+    "cu.vf.title": "三种现象，三种结论",
+    "cu.vf.desc": "Apply 之后先别急着跑测试，看一眼数值就知道有没有真的吃进去。",
+    "cu.vf.h1": "现象",
+    "cu.vf.h2": "含义",
+    "cu.vf.h3": "下一步",
+    "cu.v1.a": "Offset 显示 −50 并保持",
+    "cu.v1.b": "已生效",
+    "cu.v1.c": "跑 R23 十轮，稳则加 20mV",
+    "cu.v2.a": "Apply 后立刻回 0",
+    "cu.v2.b": "被锁挡回",
+    "cu.v2.c": "回 Shell 检查三个开关是否都为 0/0/1",
+    "cu.v3.a": "数值保持但 VID 没变",
+    "cu.v3.b": "微码 UVP 拦截",
+    "cu.v3.c": "改用上方计算器硬写 0x13B",
+
+    "cu.risk.title": "风险与回退",
+    "cu.risk.1": "WHEA_UNCORRECTABLE_ERROR（0x124）或游戏闪退：电压过低，退回 10~20mV",
+    "cu.risk.2": "开不了机：插带 BIOS_IMG.rcv 的 U 盘，关机状态按住 Ctrl+Esc 再插电源",
+    "cu.risk.3": "回退：CpuSetup 0x13B 改成 0x0 即等效关闭",
+    "cu.next.title": "下一步",
+    "cu.next.1": "用任务计划程序让 ThrottleStop 以最高权限开机自启，否则重启即失效",
+    "cu.next.2": "TPL 窗口能读到 Dell 实际给的 PL1 / PL2，可作为要不要抬功耗墙的依据",
+    "cu.next.3": "11800H 个体差异大，多数落在 −80 ~ −120mV，没有通用最优值",
+    "cu.foot": "← 返回内存时序"
   },
 
   en: {
@@ -202,7 +276,6 @@ const I18N = {
     "r.freq": "Memory clock",
 
     "v.1": "Gear 1",
-    "v.ok": "Pass",
 
     "result.note":
       "tRC settled at 57 (= tRAS 38 + tRP 19), which proves the timings were actually trained by the MRC rather than read from a stale cache.",
@@ -301,6 +374,81 @@ const I18N = {
       "A wrong voltage or timing value can prevent the machine from booting. Evaluate the risk yourself and keep a BIOS Recovery USB at hand.",
 
     "foot.left": "G15 5511 · unlock log",
-    "foot.right": "Static site · no external deps · no tracking"
+    "foot.right": "Static site · no external deps · no tracking",
+
+    /* ---- cpu undervolt page ---- */
+    "cu.more": "Full undervolt guide",
+    "cu.nav1": "Theory",
+    "cu.nav2": "Unlock",
+    "cu.nav3": "Tune",
+    "cu.nav4": "Verify",
+
+    "cu.eyebrow": "UNDERVOLT GUIDE · i7-11800H",
+    "cu.t1": "The same clocks,",
+    "cu.t2": "less voltage",
+    "cu.desc":
+      "The BIOS only unlocks; the actual voltage is set from Windows with ThrottleStop. Wrong value? One Apply reverts it, no trip back to the Shell.",
+    "cu.meta1": "CpuSetup · VarStoreId 3",
+    "cu.meta2": "Valid range ±500 mV",
+    "cu.meta3": "Start at −50 mV",
+    "cu.cta1": "Jump to tuning",
+    "cu.cta2": "Get the unlock script",
+
+    "cu.why.eyebrow": "01 / THEORY",
+    "cu.why.title": "Undervolting is not downclocking",
+    "cu.why.desc": "Power scales roughly as P ≈ C × V² × f. Cutting voltage 10% removes about 19% of dynamic power — the clock is untouched, so performance is untouched.",
+    "cu.c1.t": "Temperature",
+    "cu.c1.d": "Typically 8~12°C lower under load. An 11800H in a G15 easily reaches 90°C, so this is the most visible effect.",
+    "cu.c2.t": "Sustained clock",
+    "cu.c2.d": "The power saved inside the same budget buys 100~200MHz of sustained frequency — the only place where this actually gains performance.",
+    "cu.c3.t": "Noise and battery",
+    "cu.c3.d": "Less heat means lower fan speed; 2~5W saved at idle, which measured out to 10~20% more runtime.",
+
+    "cu.ul.eyebrow": "02 / UNLOCK",
+    "cu.ul.title": "Three switches, one pass",
+    "cu.ul.desc": "Clearing CFG Lock alone is not enough. Tiger Lake has a second Overclocking Lock guarding FLEX_RATIO — the voltage MSR stays unwritable.",
+    "cu.th.change": "Default → Target",
+    "cu.back": "All scripts",
+
+    "cu.tn.eyebrow": "03 / TUNE",
+    "cu.tn.title": "Four steps in ThrottleStop",
+    "cu.tn.desc": "The point of doing it in software is instant apply and instant revert. Find the stable point here before committing anything to the BIOS.",
+    "cu.s1.t": "Run as administrator, open FIVR",
+    "cu.s1.d": "Unpack it somewhere permanent, not a temp folder — Task Scheduler needs to call it at logon.",
+    "cu.s2.t": "Tick Unlock Adjustable Voltage",
+    "cu.s2.d": "Without it the offset sliders stay grey. If this ticks, all three switches are open.",
+    "cu.s3.t": "Set Core and Cache to −50 mV together",
+    "cu.s3.d": "They must match, and Cache must never be more negative than Core. Changing only Core usually does nothing.",
+    "cu.s4.t": "Apply, then watch the Offset value",
+    "cu.s4.d": "It should read −50.0 and stay there. Run ten Cinebench R23 loops, and if it holds, go one step further.",
+
+    "cu.calc.label": "Conversion / for writing the register directly",
+    "cu.calc.hint": "0 disables the offset. Hard-writing is only for when Undervolt Protection blocks ThrottleStop.",
+
+    "cu.vf.eyebrow": "04 / VERIFY",
+    "cu.vf.title": "Three symptoms, three verdicts",
+    "cu.vf.desc": "Do not start benchmarking yet — one look at the number tells you whether it actually took.",
+    "cu.vf.h1": "Symptom",
+    "cu.vf.h2": "Meaning",
+    "cu.vf.h3": "Next",
+    "cu.v1.a": "Offset reads −50 and holds",
+    "cu.v1.b": "Applied",
+    "cu.v1.c": "Run R23 ten loops, then add 20mV",
+    "cu.v2.a": "Snaps back to 0 after Apply",
+    "cu.v2.b": "Still locked",
+    "cu.v2.c": "Back to the Shell, check the three switches read 0/0/1",
+    "cu.v3.a": "Value holds but VID unchanged",
+    "cu.v3.b": "Microcode UVP blocks it",
+    "cu.v3.c": "Use the calculator above to hard-write 0x13B",
+
+    "cu.risk.title": "Risk and revert",
+    "cu.risk.1": "WHEA_UNCORRECTABLE_ERROR (0x124) or game crashes: too low, back off 10~20mV",
+    "cu.risk.2": "No boot: plug in a USB with BIOS_IMG.rcv, hold Ctrl+Esc while connecting power",
+    "cu.risk.3": "Revert: set CpuSetup 0x13B back to 0x0",
+    "cu.next.title": "Next steps",
+    "cu.next.1": "Add ThrottleStop to Task Scheduler with highest privileges, or the offset dies on reboot",
+    "cu.next.2": "The TPL window reports the PL1 / PL2 Dell actually grants — use it to decide whether raising the wall is worth it",
+    "cu.next.3": "Silicon varies; most 11800H land between −80 and −120mV, there is no universal best value",
+    "cu.foot": "← Back to memory timings"
   }
 };
