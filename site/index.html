@@ -9,7 +9,15 @@
 <meta property="og:title" content="G15 5511 · 内存时序解锁记录">
 <meta property="og:description" content="从 SPI 固件解析 SaSetup 真实偏移，写入 Gear 1 与 18-19-19-38 / tRFC 460。">
 <meta property="og:type" content="article">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0b0c'/%3E%3Crect x='13' y='13' width='6' height='6' fill='%23cf6a4f'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f7f6f4'/%3E%3Crect x='13' y='13' width='6' height='6' fill='%23bf4f37'/%3E%3C/svg%3E">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem("g15-theme");
+    if (t === "dark") document.documentElement.setAttribute("data-theme", "dark");
+  } catch (e) {}
+})();
+</script>
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -40,6 +48,10 @@
       <button type="button" data-lang-btn="zh" class="on">中</button>
       <button type="button" data-lang-btn="en">EN</button>
     </div>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="切换明暗主题">
+      <svg class="moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 9.6A5.6 5.6 0 0 1 6.4 2.8 5.6 5.6 0 1 0 13.2 9.6Z"/></svg>
+      <svg class="sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3.1"/><path d="M8 1.4v1.4M8 13.2v1.4M1.4 8h1.4M13.2 8h1.4M3.3 3.3l1 1M11.7 11.7l1 1M12.7 3.3l-1 1M4.3 11.7l-1 1"/></svg>
+    </button>
     <a class="gh" href="https://github.com/qiuyingmu/g15-unlock-log" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
       <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A7.995 7.995 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
     </a>
@@ -93,6 +105,11 @@
           <div class="stat-v">2<small>×</small></div>
         </div>
       </div>
+
+      <figure class="figure hero-anim" style="--d:6">
+        <img src="assets/img/hero.webp" alt="赛博朋克风格：暗色背景上的红色光带与几何切割" width="1400" height="842" fetchpriority="high">
+        <figcaption data-i18n="fig.home">视觉配图 · AI 生成</figcaption>
+      </figure>
     </div>
   </header>
 
@@ -364,6 +381,21 @@ reset -s</div>
           <a class="dl-btn" href="downloads/cpu-uv.nsh" download>
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M5 8l3 3 3-3M3 13h10"/></svg>
             <span data-i18n="dl.download">下载</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="pack reveal" style="--d:3">
+        <img src="assets/img/metal.webp" alt="" aria-hidden="true">
+        <div class="pack-inner">
+          <div>
+            <span class="kicker">G15-TOOLKIT.ZIP · 532 KB · 7 FILES</span>
+            <h3 data-i18n="pack.title">完整工具盘，一次拿走</h3>
+            <p data-i18n="pack.desc">含 UEFI Shell 引导、setup_var、RU.efi 与三个脚本。解压到 FAT32 U 盘根目录即可用，不用再逐个下载。</p>
+          </div>
+          <a class="btn" href="downloads/g15-toolkit.zip" download>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M5 8l3 3 3-3M3 13h10"/></svg>
+            <span data-i18n="pack.btn">下载打包文件</span>
           </a>
         </div>
       </div>
