@@ -105,7 +105,7 @@ SaSetup 变量 GUID `72C5E28C-7783-43A1-8767-FAD73FCCAFA4`，Size `0x44C`，VarS
 ```
 site/                      静态站点（无构建、无外部依赖）
 ├── index.html             主页：实测 / 方法 / 参数 / 脚本 / 注意
-├── cpu-uv.html            CPU 降压专题：解锁、ThrottleStop、mV 换算器
+├── cpu-uv.html            旧链接跳转页（内容已并入主页 #why）
 ├── assets/
 │   ├── style.css          浅色优先主题（可切暗色）
 │   ├── app.js             交互：语言 / 主题 / 滚动显现 / 进度条 / Tab / 复制 / 计算器
@@ -138,7 +138,7 @@ python3 -m http.server 8791 -d site
 | 想加什么 | 改哪里 |
 | :--- | :--- |
 | 新文案 / 翻译 | `site/assets/i18n.js` 加 key，HTML 用 `data-i18n="key"` |
-| 新页面 | 复制 `cpu-uv.html` 作模板，复用 `assets/style.css` 与同一套 i18n |
+| 新章节 | 在 `index.html` 加 `<section id="x">`，导航加 `data-nav="x"` |
 | 新脚本下载 | 文件丢 `site/downloads/`，页面加一张 `.card.dl` |
 | 新交互 | `site/assets/app.js` 末尾追加，用 `if (!el)` 保证只在对应页生效 |
 | 换主题色 | `assets/style.css` 顶部 `:root` 的 `--accent` / `--grad` |
@@ -178,7 +178,7 @@ BIOS 大版本升级后如果写入无效，不要盲试——按 `tools/build-i
 [MIT][license-url]
 
 [site-url]: https://qiuyingmu.art/g15/
-[uv-url]: https://qiuyingmu.art/g15/cpu-uv.html
+[uv-url]: https://qiuyingmu.art/g15/#why
 [toolkit-url]: https://qiuyingmu.art/g15/downloads/g15-toolkit.zip
 [repo-url]: https://github.com/qiuyingmu/g15-unlock-log
 [license-url]: https://opensource.org/license/mit/
