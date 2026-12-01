@@ -21,11 +21,12 @@
 
 ```
 site/                      静态站点（无构建、无外部依赖）
-├── index.html             单页，双语，默认中文
+├── index.html             主页：实测 / 方法 / 参数 / 脚本 / 注意
+├── cpu-uv.html            CPU 降压专题：解锁、ThrottleStop、mV 换算器
 ├── assets/
 │   ├── style.css          暗色主题，克制配色
-│   ├── app.js             交互：语言切换 / 滚动显现 / 进度条 / Tab / 复制
-│   └── i18n.js            中英文词典
+│   ├── app.js             交互：语言切换 / 滚动显现 / 进度条 / Tab / 复制 / 计算器
+│   └── i18n.js            中英文词典（180 条，两页共用）
 └── downloads/             可直接下载的 UEFI Shell 脚本
     ├── mem-set.nsh        内存设置（Gear 1 + CL18-19-19-38 + tRFC460）
     ├── unlock-uv.nsh      解锁降压（CFG Lock / OC Lock / 性能菜单）
@@ -33,7 +34,8 @@ site/                      静态站点（无构建、无外部依赖）
 
 tools/
 ├── deploy.sh              上传 site/ 到自建服务器
-└── build-ifr.sh           从 SPI dump 一路走到 IFR 文本
+├── build-ifr.sh           从 SPI dump 一路走到 IFR 文本
+└── publish.sh             一键建仓推送（需 GitHub CLI）
 ```
 
 ## 本地预览
@@ -48,10 +50,11 @@ python3 -m http.server 8791 -d site
 | 想加什么 | 改哪里 |
 |---|---|
 | 新文案 / 翻译 | `site/assets/i18n.js` 加 key，HTML 用 `data-i18n="key"` |
-| 新页面 | 在 `site/` 放 `.html`，复用 `assets/style.css` |
+| 新页面 | 复制 `site/cpu-uv.html` 作模板，复用 `assets/style.css` 与同一套 i18n |
 | 新脚本下载 | 文件丢 `site/downloads/`，`index.html` 里加一张 `.card.dl` |
+| 新交互 | `site/assets/app.js` 末尾追加，用 `if (!el) return` 保证只在对应页生效 |
 | 新配色 | `site/assets/style.css` 顶部 `:root` 变量 |
-| 新机型 | 复制一份 `site/` 或新建 `site/<model>/index.html` |
+| 新机型 | 新建 `site/<model>/index.html`，复用同一套 assets |
 
 语言切换用 `localStorage` 记住选择；`data-lang` 挂在 `<html>` 上，可用于语言相关的样式微调。
 
