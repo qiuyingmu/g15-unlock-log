@@ -62,8 +62,8 @@
 
   <!-- ========== HERO ========== -->
   <header class="hero">
-    <div class="wrap hero-inner">
-      <div class="hero-grid">
+    <div class="hero-shell" style="--hero-img:url('assets/img/hero.webp')">
+      <div class="hero-inner">
         <div class="hero-copy">
           <p class="eyebrow hero-anim" style="--d:0" data-i18n="hero.eyebrow">解锁记录 · DELL G15 5511</p>
           <h1 class="hero-anim" style="--d:1">
@@ -89,36 +89,59 @@
             </a>
           </div>
         </div>
-        <div class="hero-visual hero-anim" style="--d:2">
-          <figure class="figure">
-            <img src="assets/img/hero.webp" alt="暗色背景上的红色光带与几何切割" width="1400" height="842" fetchpriority="high">
-            <span class="chip tl">G15 5511</span>
-            <span class="chip tr"><span class="dot"></span>verified</span>
-            <figcaption data-i18n="fig.home">视觉配图 · AI 生成</figcaption>
-          </figure>
-        </div>
-      </div>
 
-      <div class="stats hero-anim" style="--d:5">
-        <div class="stat">
-          <div class="stat-k" data-i18n="stat.1k">SaSetup 变量长度</div>
-          <div class="stat-v">0x44C</div>
-        </div>
-        <div class="stat">
-          <div class="stat-k" data-i18n="stat.2k">最终时序</div>
-          <div class="stat-v">18-19-19-38</div>
-        </div>
-        <div class="stat">
-          <div class="stat-k" data-i18n="stat.3k">tRFC（JEDEC 为 560）</div>
-          <div class="stat-v">460</div>
-        </div>
-        <div class="stat">
-          <div class="stat-k" data-i18n="stat.4k">冷启动次数</div>
-          <div class="stat-v">2<small>×</small></div>
+        <div class="hero-panel hero-anim" style="--d:3">
+          <div class="glass">
+            <div class="glass-k"><span class="dot"></span><span data-i18n="hx.k">实测时序</span></div>
+            <div class="glass-row old">
+              <span class="glass-lbl">default</span>
+              <span class="glass-val">22-22-22-52</span>
+            </div>
+            <div class="glass-row new">
+              <span class="glass-lbl">now</span>
+              <span class="glass-val">18-19-19-38</span>
+            </div>
+            <div class="glass-row">
+              <span class="glass-lbl">tRFC</span>
+              <span class="glass-val" style="font-size:17px">560 &rarr; 460</span>
+            </div>
+            <div class="glass-foot">
+              Gear 1 &middot; CR 1T &middot; 1596.1 MHz<br>
+              <span data-i18n="hx.foot">HWiNFO 读数 · 2026-11-30</span>
+            </div>
+          </div>
+
+          <div class="glass glass-mini">
+            <div class="glass-k"><span class="dot" style="background:#ffb03a;box-shadow:0 0 0 3px rgba(255,176,58,.16)"></span><span data-i18n="hx.k2">硬件</span></div>
+            <div class="glass-line"><span>DRAM</span><b>SK Hynix 16GB</b></div>
+            <div class="glass-line"><span>BIOS</span><b>1.45.0</b></div>
+          </div>
         </div>
       </div>
+      <span class="hero-credit" data-i18n="fig.home">视觉配图 · AI 生成</span>
     </div>
   </header>
+
+  <div class="wrap stats-wrap">
+    <div class="stats hero-anim" style="--d:5">
+      <div class="stat">
+        <div class="stat-k" data-i18n="stat.1k">SaSetup 变量长度</div>
+        <div class="stat-v">0x44C</div>
+      </div>
+      <div class="stat">
+        <div class="stat-k" data-i18n="stat.2k">最终时序</div>
+        <div class="stat-v">18-19-19-38</div>
+      </div>
+      <div class="stat">
+        <div class="stat-k" data-i18n="stat.3k">tRFC（JEDEC 为 560）</div>
+        <div class="stat-v">460</div>
+      </div>
+      <div class="stat">
+        <div class="stat-k" data-i18n="stat.4k">冷启动次数</div>
+        <div class="stat-v">2<small>×</small></div>
+      </div>
+    </div>
+  </div>
 
   <!-- ========== RESULT ========== -->
   <section id="result">
