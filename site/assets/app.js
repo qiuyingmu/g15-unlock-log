@@ -90,6 +90,20 @@
   }
   window.addEventListener("resize", function () { movePill(document.querySelector(".lang button.on")); });
 
+  /* ---------------- theme ---------------- */
+  var themeBtn = document.getElementById("themeBtn");
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      var root = document.documentElement;
+      var isDark = root.getAttribute("data-theme") === "dark";
+      root.classList.add("theming");
+      if (isDark) root.removeAttribute("data-theme");
+      else root.setAttribute("data-theme", "dark");
+      try { localStorage.setItem("g15-theme", isDark ? "light" : "dark"); } catch (e) {}
+      window.setTimeout(function () { root.classList.remove("theming"); }, 460);
+    });
+  }
+
   /* ---------------- scroll progress + nav ---------------- */
   var bar = document.getElementById("progress");
   var nav = document.getElementById("nav");
