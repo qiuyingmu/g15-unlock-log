@@ -755,6 +755,48 @@ td .tag {
 td .tick { color: var(--ok); font-size: 11px; }
 td .dash { color: var(--faint); }
 
+/* ---------- step cards ---------- */
+.stepcard {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  box-shadow: var(--shadow);
+  transition: border-color 0.3s var(--ease-2), box-shadow 0.35s var(--ease-2);
+}
+.stepcard + .stepcard { margin-top: 14px; }
+.stepcard:hover { box-shadow: var(--shadow-lg); }
+.stepcard-h { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.stepcard-n {
+  flex: none;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: #fff;
+  background: var(--grad);
+  padding: 3px 9px;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+}
+.stepcard h4 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+.stepcard p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.72; }
+.stepcard .code { margin-top: 12px; }
+.stepcard-note {
+  margin: 12px 0 0 !important;
+  padding-left: 12px;
+  border-left: 2px solid var(--line-2);
+  font-size: 12.5px !important;
+  line-height: 1.65 !important;
+  color: var(--faint) !important;
+}
+
 /* ---------- steps ---------- */
 .steps { position: relative; }
 .steps::before {
