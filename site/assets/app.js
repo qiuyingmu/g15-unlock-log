@@ -1,0 +1,216 @@
+/* ============================================================
+   Interactions: i18n switch, scroll reveal, progress, tabs, copy
+   ============================================================ */
+(function () {
+  "use strict";
+
+  var root = document.documentElement;
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------------- language ---------------- */
+  var langWrap = document.getElementById("lang");
+  var pill = document.getElementById("langPill");
+  var langBtns = Array.prototype.slice.call(langWrap.querySelectorAll("[data-lang-btn]"));
+  var current = "zh";
+
+  function movePill(btn) {
+    if (!btn) return;
+    pill.style.width = btn.offsetWidth + "px";
+    pill.style.transform = "translateX(" + (btn.offsetLeft - 3) + "px)";
+  }
+
+  function applyText(lang) {
+    var dict = I18N[lang] || I18N.zh;
+
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var v = dict[el.getAttribute("data-i18n")];
+      if (v != null) el.textContent = v;
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+      var v = dict[el.getAttribute("data-i18n-html")];
+      if (v != null) el.innerHTML = v;
+    });
+
+    document.querySelectorAll("[data-i18n-attr]").forEach(function (el) {
+      var spec = el.getAttribute("data-i18n-attr").split("|");
+      var v = dict[spec[1]];
+      if (v != null) el.setAttribute(spec[0], v);
+    });
+
+    root.setAttribute("lang", lang === "zh" ? "zh-CN" : "en");
+    root.setAttribute("data-lang", lang);
+  }
+
+  function setLang(lang, animate) {
+    if (lang === current) return;
+    current = lang;
+
+    var btn = langBtns.filter(function (b) {
+      return b.getAttribute("data-lang-btn") === lang;
+    })[0];
+
+    langBtns.forEach(function (b) { b.classList.toggle("on", b === btn); });
+    movePill(btn);
+
+    try { localStorage.setItem("g15-lang", lang); } catch (e) {}
+
+    if (animate && !reduceMotion) {
+      document.body.classList.add("switching");
+      window.setTimeout(function () {
+        applyText(lang);
+        document.body.classList.remove("switching");
+      }, 160);
+    } else {
+      applyText(lang);
+    }
+  }
+
+  langBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      setLang(b.getAttribute("data-lang-btn"), true);
+    });
+  });
+
+  function initLang() {
+    var saved = null;
+    try { saved = localStorage.getItem("g15-lang"); } catch (e) {}
+    var start = saved === "en" ? "en" : "zh";
+    current = "zh";
+    setLang(start, false);
+    if (start === "zh") {
+      langBtns.forEach(function (b) {
+        b.classList.toggle("on", b.getAttribute("data-lang-btn") === "zh");
+      });
+      movePill(langBtns[0]);
+    }
+  }
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { movePill(document.querySelector(".lang button.on")); });
+  }
+  window.addEventListener("resize", function () { movePill(document.querySelector(".lang button.on")); });
+
+  /* ---------------- scroll progress + nav ---------------- */
+  var bar = document.getElementById("progress");
+  var nav = document.getElementById("nav");
+  var ticking = false;
+
+  function onScroll() {
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - doc.clientHeight;
+    var p = max > 0 ? doc.scrollTop / max : 0;
+    bar.style.transform = "scaleX(" + p.toFixed(4) + ")";
+    nav.classList.toggle("scrolled", doc.scrollTop > 16);
+    ticking = false;
+  }
+
+  window.addEventListener("scroll", function () {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(onScroll);
+    }
+  }, { passive: true });
+
+  /* ---------------- reveal ---------------- */
+  var revealables = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add("in");
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: "0px 0px -60px 0px" });
+    revealables.forEach(function (el) { io.observe(el); });
+  } else {
+    revealables.forEach(function (el) { el.classList.add("in"); });
+  }
+
+  /* ---------------- active nav link ---------------- */
+  var links = document.querySelectorAll("[data-nav]");
+  var sections = ["result", "method", "params", "scripts", "notes"]
+    .map(function (id) { return document.getElementById(id); })
+    .filter(Boolean);
+
+  if ("IntersectionObserver" in window) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var id = e.target.id;
+        links.forEach(function (a) {
+          a.classList.toggle("active", a.getAttribute("data-nav") === id);
+        });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px", threshold: 0 });
+    sections.forEach(function (s) { spy.observe(s); });
+  }
+
+  /* ---------------- tabs ---------------- */
+  var tabs = document.getElementById("tabs");
+  if (tabs) {
+    var btns = tabs.querySelectorAll("[data-tab]");
+    var panels = document.querySelectorAll("[data-panel]");
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var key = b.getAttribute("data-tab");
+        btns.forEach(function (x) { x.classList.toggle("on", x === b); });
+        panels.forEach(function (p) {
+          p.classList.toggle("on", p.getAttribute("data-panel") === key);
+        });
+      });
+    });
+  }
+
+  /* ---------------- copy buttons ---------------- */
+  var copyIcon = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5V3.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg>';
+  var checkIcon = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-6"/></svg>';
+
+  document.querySelectorAll(".copy").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var block = btn.parentNode;
+      var text = block.textContent.replace(/\s+$/, "");
+      var done = function () {
+        btn.classList.add("done");
+        btn.innerHTML = checkIcon;
+        window.setTimeout(function () {
+          btn.classList.remove("done");
+          btn.innerHTML = copyIcon;
+        }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, done);
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        done();
+      }
+    });
+  });
+
+  /* ---------------- pointer glow ---------------- */
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches && !reduceMotion) {
+    var mx = 0, my = 0, glowTick = false;
+    document.addEventListener("mousemove", function (e) {
+      mx = e.clientX;
+      my = e.clientY;
+      if (!glowTick) {
+        glowTick = true;
+        window.requestAnimationFrame(function () {
+          document.body.style.setProperty("--mx", mx + "px");
+          document.body.style.setProperty("--my", my + "px");
+          document.body.classList.add("has-pointer");
+          glowTick = false;
+        });
+      }
+    }, { passive: true });
+  }
+
+  /* ---------------- boot ---------------- */
+  initLang();
+  onScroll();
+})();
