@@ -39,6 +39,7 @@
     <div class="nav-links">
       <a href="#result" data-nav="result" data-i18n="nav.result">实测</a>
       <a href="#method" data-nav="method" data-i18n="nav.method">方法</a>
+      <a href="#spi" data-nav="spi ifr" data-i18n="nav.fw">固件</a>
       <a href="#params" data-nav="params" data-i18n="nav.params">参数</a>
       <a href="#scripts" data-nav="scripts" data-i18n="nav.scripts">脚本</a>
       <a href="#why" data-nav="why" data-i18n="nav.uv">降压</a>
@@ -280,6 +281,149 @@ setup_var.efi <span class="a">SaSetup</span>:0x1A=0x01
 reset -s</div>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========== SPI DUMP ========== -->
+  <section id="spi">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow" data-i18n="spi.eyebrow">03 / 读取固件</p>
+        <h2 data-i18n="spi.title">把本机固件读出来</h2>
+        <p data-i18n="spi.desc">Dell 的更新包里没有 Setup 模块，只有机器闪存上才有。所以第一步永远是从本机读一份完整镜像 —— 只读，不改任何东西。</p>
+      </div>
+
+      <div class="stepcard reveal">
+        <div class="stepcard-h"><span class="stepcard-n">01</span><h4 data-i18n="spi.s1.t">做一个 Ubuntu 启动盘</h4></div>
+        <p data-i18n="spi.s1.d">任意 8GB 以上 U 盘。Rufus 选 GPT + UEFI，写入方式用 ISO 镜像模式。想以后随时加系统就用 Ventoy，装一次之后把 ISO 拷进去即可。</p>
+      </div>
+
+      <div class="stepcard reveal">
+        <div class="stepcard-h"><span class="stepcard-n">02</span><h4 data-i18n="spi.s2.t">关掉两道门</h4></div>
+        <p data-i18n="spi.s2.d">BIOS 里 Secure Boot 设为 Disabled；Windows 里暂停 BitLocker 并记下恢复密钥。前者要加载未签名工具，后者避免固件变动后要输密钥。</p>
+      </div>
+
+      <div class="stepcard reveal">
+        <div class="stepcard-h"><span class="stepcard-n">03</span><h4 data-i18n="spi.s3.t">进 Live 环境，装 flashrom</h4></div>
+        <p data-i18n="spi.s3.d">开机连按 F12 选 U 盘，菜单里选 Try Ubuntu，不要点安装。联网用手机 USB 共享最省事，然后两条命令。</p>
+        <div class="code"><button class="copy" aria-label="copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5V3.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg></button>sudo apt update
+sudo apt install -y flashrom</div>
+      </div>
+
+      <div class="stepcard reveal">
+        <div class="stepcard-h"><span class="stepcard-n">04</span><h4 data-i18n="spi.s4.t">先认芯片，别急着读</h4></div>
+        <p data-i18n="spi.s4.d">这条命令只探测、不读写。要看到芯片容量和 BIOS 区域范围，才说明通道是通的。</p>
+        <div class="code"><button class="copy" aria-label="copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5V3.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg></button>sudo flashrom -p <span class="a">internal:laptop=force_I_want_a_brick</span></div>
+        <p class="stepcard-note" data-i18n="spi.s4.n">正常输出里会有 Found ... (32768 kB, SPI)，以及 FREG1: BIOS region is read-write。前面那些 SMM protection 警告在 Dell 上是常态，不影响读取。</p>
+      </div>
+
+      <div class="stepcard reveal">
+        <div class="stepcard-h"><span class="stepcard-n">05</span><h4 data-i18n="spi.s5.t">读取整片闪存</h4></div>
+        <p data-i18n="spi.s5.d">命令里没有 -w，物理上不会写入任何东西。这台机器的描述符 flashrom 认不出来，会退化成整片 32MB 读取，这是正常的。</p>
+        <div class="code"><button class="copy" aria-label="copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5V3.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg></button>sudo flashrom -p <span class="a">internal:laptop=force_I_want_a_brick</span> -r g15_full.rom
+ls -l g15_full.rom   <span class="c"># 33554432 = 32MB 整片</span></div>
+      </div>
+
+      <div class="stepcard reveal">
+        <div class="stepcard-h"><span class="stepcard-n">06</span><h4 data-i18n="spi.s6.t">切出 16MB BIOS 区</h4></div>
+        <p data-i18n="spi.s6.d">BIOS 区从偏移 0x1000000 开始，长度 16MB。前面 16MB 是 ME 与描述符，对分析没有意义。</p>
+        <div class="code"><button class="copy" aria-label="copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5V3.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg></button>dd if=g15_full.rom of=bios16.rom bs=1M skip=16 count=16 status=none
+od -A x -t x1z -v -j 16777216 -N 32 g15_full.rom</div>
+        <p class="stepcard-note" data-i18n="spi.s6.n">第二条是校验：开头 16 个 00 之后应出现 8d 2b f1 ff 96 76 8b 4c…，那是 NVRAM 固件卷的 GUID。对上了才说明切的位置没错。</p>
+      </div>
+
+      <div class="stepcard reveal">
+        <div class="stepcard-h"><span class="stepcard-n">07</span><h4 data-i18n="spi.s7.t">把文件带出来</h4></div>
+        <p data-i18n="spi.s7.d">Live 系统重启就清空。插第二个 U 盘挂载后只拷这一个文件，卸载再关机。</p>
+        <div class="code"><button class="copy" aria-label="copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5V3.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg></button>lsblk -f
+sudo mkdir -p /mnt/u
+sudo mount -t ntfs-3g -o rw /dev/sdb1 /mnt/u
+sudo cp g15_full.rom /mnt/u/ &amp;&amp; sync
+sudo umount /mnt/u</div>
+      </div>
+
+      <div class="callout reveal" style="margin-top:22px;">
+        <h3 data-i18n="spi.warn.t">读坏了怎么办</h3>
+        <p data-i18n="spi.warn.d">读取本身不写任何东西，理论上不会坏。但如果中途断电或强行拔盘导致机器异常，用含 BIOS_IMG.rcv 的 FAT32 U 盘做恢复：关机状态按住 Ctrl+Esc，再插电源，进恢复界面刷回。</p>
+      </div>
+
+      <div class="tbl-wrap reveal" style="margin-top:22px;">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="spi.th1">报错</th>
+              <th data-i18n="spi.th2">换这条</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td data-i18n="spi.e1.a">BIOS region is not readable</td><td class="mono">-p internal:ich_spi_mode=hwseq</td></tr>
+            <tr><td data-i18n="spi.e1.b">Could not mmap</td><td data-i18n="spi.e1.c">启动项加内核参数 iomem=relaxed</td></tr>
+            <tr><td data-i18n="spi.e1.d">认不到芯片 / 全 0xFF</td><td data-i18n="spi.e1.e">确认 Secure Boot 已关，换 USB 口重试</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== IFR ========== -->
+  <section id="ifr" class="alt">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow" data-i18n="ifr.eyebrow">04 / 分析固件</p>
+        <h2 data-i18n="ifr.title">从固件里找出偏移</h2>
+        <p data-i18n="ifr.desc">固件是打包过的：Setup 模块被压缩在某个固件卷里，明文搜不到任何关键词。必须按标准工具链展开、定位、导出，才能读到每个选项的地址。</p>
+      </div>
+
+      <div class="stepcard reveal">
+        <div class="stepcard-h"><span class="stepcard-n">01</span><h4 data-i18n="ifr.s1.t">装两个工具</h4></div>
+        <p data-i18n="ifr.s1.d">UEFIExtract 负责展开固件卷，IFRExtractor-RS 负责把 HII 表单转成可读文本。两个都是命令行、绿色免安装。</p>
+        <div class="code"><button class="copy" aria-label="copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5V3.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg></button><span class="c"># UEFITool / UEFIExtract</span>
+https://github.com/LongSoft/UEFITool/releases
+<span class="c"># IFRExtractor-RS</span>
+https://github.com/LongSoft/IFRExtractor-RS/releases</div>
+      </div>
+
+      <div class="stepcard reveal">
+        <div class="stepcard-h"><span class="stepcard-n">02</span><h4 data-i18n="ifr.s2.t">完整展开 16MB 镜像</h4></div>
+        <p data-i18n="ifr.s2.d">压缩节会被自动解开，这是关键 —— 之后才能在展开目录里搜到 Setup 的文字。</p>
+        <div class="code"><button class="copy" aria-label="copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5V3.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg></button>uefiextract bios16.rom all
+<span class="c"># 产出 bios16.rom.dump/ 与 bios16.rom.report.txt</span></div>
+      </div>
+
+      <div class="stepcard reveal">
+        <div class="stepcard-h"><span class="stepcard-n">03</span><h4 data-i18n="ifr.s3.t">定位 Setup 模块</h4></div>
+        <p data-i18n="ifr.s3.d">不要按名字猜。用变量 GUID 搜，命中的就是 Setup 的 PE32 节；再用 SaSetup 字符串确认一次。</p>
+        <div class="code"><button class="copy" aria-label="copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5V3.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg></button>grep -rl "SaSetup" bios16.rom.dump | grep body.bin
+<span class="c"># 认 GUID（SaSetup 变量）</span>
+8ce2c5728377a1438767fad73fccafa4</div>
+      </div>
+
+      <div class="stepcard reveal">
+        <div class="stepcard-h"><span class="stepcard-n">04</span><h4 data-i18n="ifr.s4.t">导出 IFR 文本</h4></div>
+        <p data-i18n="ifr.s4.d">在模块目录里执行，会生成 body.bin.1.0.en-US.uefi.ifr.txt。</p>
+        <div class="code"><button class="copy" aria-label="copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5V3.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg></button>cd &lt;模块目录&gt;
+ifrextractor body.bin all</div>
+      </div>
+
+      <div class="stepcard reveal">
+        <div class="stepcard-h"><span class="stepcard-n">05</span><h4 data-i18n="ifr.s5.t">读表：VarOffset 就是地址</h4></div>
+        <p data-i18n="ifr.s5.d">每条选项都带 VarStoreId、VarOffset、Size 和 Min/Max。VarStoreId 决定它属于哪个变量：2 是 SaSetup，3 是 CpuSetup。</p>
+        <div class="code"><button class="copy" aria-label="copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5V3.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg></button><span class="c"># 例：tCL 这条</span>
+One Of: tCL, VarStoreInfo (VarOffset/VarName): <span class="a">0x10</span>, VarStore: 0x2
+  Size: 1, Min: 0x0, Max: 0x28
+  Default: 0x0 (Auto)</div>
+        <p class="stepcard-note" data-i18n="ifr.s5.n">这就是全部秘密：VarOffset 是 setup_var 里填的偏移，Max 是取值范围 —— 写超范围会被固件直接拒绝，这也是 0x03 那格当年改不动的原因。</p>
+      </div>
+
+      <div class="callout reveal" style="margin-top:22px;">
+        <h3 data-i18n="ifr.trap.t">三个必须知道的坑</h3>
+        <ul>
+          <li data-i18n="ifr.trap.1">明文搜不到 tCL / Gear 是正常的：它们在压缩节里，必须展开后才出现</li>
+          <li data-i18n="ifr.trap.2">镜像里可能有多套 Setup：认 SaSetup 的 GUID，而不是模块名字</li>
+          <li data-i18n="ifr.trap.3">从更新 exe 里解出的镜像不含 DXE 卷，导不出 IFR —— 必须用本机 dump</li>
+        </ul>
       </div>
     </div>
   </section>
