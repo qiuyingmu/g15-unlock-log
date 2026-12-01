@@ -143,9 +143,13 @@
 
   /* ---------------- active nav link ---------------- */
   var links = document.querySelectorAll("[data-nav]");
-  var sections = Array.prototype.map
-    .call(links, function (a) { return document.getElementById(a.getAttribute("data-nav")); })
-    .filter(Boolean);
+  var navTargets = [];
+  links.forEach(function (a) {
+    a.getAttribute("data-nav").split(/\s+/).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) navTargets.push(el);
+    });
+  });
 
   if ("IntersectionObserver" in window) {
     var spy = new IntersectionObserver(function (entries) {
@@ -153,11 +157,11 @@
         if (!e.isIntersecting) return;
         var id = e.target.id;
         links.forEach(function (a) {
-          a.classList.toggle("active", a.getAttribute("data-nav") === id);
+          a.classList.toggle("active", a.getAttribute("data-nav").split(/\s+/).indexOf(id) !== -1);
         });
       });
     }, { rootMargin: "-45% 0px -50% 0px", threshold: 0 });
-    sections.forEach(function (s) { spy.observe(s); });
+    navTargets.forEach(function (el) { spy.observe(el); });
   }
 
   /* ---------------- tabs ---------------- */
