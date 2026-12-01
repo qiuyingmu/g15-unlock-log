@@ -60,8 +60,8 @@
 <main id="top">
 
   <header class="hero hero-sm">
-    <div class="wrap hero-inner">
-      <div class="hero-grid">
+    <div class="hero-shell" style="--hero-img:url('assets/img/cooling.webp')">
+      <div class="hero-inner">
         <div class="hero-copy">
           <p class="eyebrow hero-anim" style="--d:0" data-i18n="cu.eyebrow">降压指南 · i7-11800H</p>
           <h1 class="hero-anim" style="--d:1">
@@ -87,15 +87,35 @@
             </a>
           </div>
         </div>
-        <div class="hero-visual hero-anim" style="--d:2">
-          <figure class="figure">
-            <img src="assets/img/cooling.webp" alt="笔记本散热模组特写：铜热管与风扇" width="1400" height="842" fetchpriority="high">
-            <span class="chip tl">i7-11800H</span>
-            <span class="chip tr"><span class="dot"></span>−50 mV</span>
-            <figcaption data-i18n="fig.cpu">视觉配图 · AI 生成</figcaption>
-          </figure>
+
+        <div class="hero-panel hero-anim" style="--d:3">
+          <div class="glass">
+            <div class="glass-k"><span class="dot"></span><span>unlock state</span></div>
+            <div class="glass-row">
+              <span class="glass-lbl">cfg lock</span>
+              <span class="glass-val" style="font-size:17px">1 &rarr; 0</span>
+            </div>
+            <div class="glass-row">
+              <span class="glass-lbl">oc lock</span>
+              <span class="glass-val" style="font-size:17px">1 &rarr; 0</span>
+            </div>
+            <div class="glass-row new">
+              <span class="glass-lbl">oc feature</span>
+              <span class="glass-val" style="font-size:17px">0 &rarr; 1</span>
+            </div>
+            <div class="glass-foot">
+              <span data-i18n="cx.foot">三项全绿之后，FIVR 里的电压滑块才会解锁</span>
+            </div>
+          </div>
+
+          <div class="glass glass-mini">
+            <div class="glass-k"><span class="dot" style="background:#ffb03a;box-shadow:0 0 0 3px rgba(255,176,58,.16)"></span><span>throttlestop</span></div>
+            <div class="glass-line"><span>core</span><b>−50 mV</b></div>
+            <div class="glass-line"><span>cache</span><b>−50 mV</b></div>
+          </div>
         </div>
       </div>
+      <span class="hero-credit" data-i18n="fig.cpu">视觉配图 · AI 生成</span>
     </div>
   </header>
 
