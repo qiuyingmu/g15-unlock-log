@@ -24,10 +24,12 @@ site/                      静态站点（无构建、无外部依赖）
 ├── index.html             主页：实测 / 方法 / 参数 / 脚本 / 注意
 ├── cpu-uv.html            CPU 降压专题：解锁、ThrottleStop、mV 换算器
 ├── assets/
-│   ├── style.css          暗色主题，克制配色
-│   ├── app.js             交互：语言切换 / 滚动显现 / 进度条 / Tab / 复制 / 计算器
-│   └── i18n.js            中英文词典（180 条，两页共用）
-└── downloads/             可直接下载的 UEFI Shell 脚本
+│   ├── style.css          浅色优先主题（可切暗色），克制配色
+│   ├── app.js             交互：语言 / 主题 / 滚动显现 / 进度条 / Tab / 复制 / 计算器
+│   ├── i18n.js            中英文词典（184 条，两页共用）
+│   └── img/               ROG 风格配图（AI 生成，webp）
+└── downloads/
+    ├── g15-toolkit.zip    整包：Shell 引导 + setup_var + RU.efi + 三个脚本 + README
     ├── mem-set.nsh        内存设置（Gear 1 + CL18-19-19-38 + tRFC460）
     ├── unlock-uv.nsh      解锁降压（CFG Lock / OC Lock / 性能菜单）
     └── cpu-uv.nsh         硬写电压（UVP 拦路时的兜底）
@@ -37,6 +39,8 @@ tools/
 ├── build-ifr.sh           从 SPI dump 一路走到 IFR 文本
 └── publish.sh             一键建仓推送（需 GitHub CLI）
 ```
+
+配图为 AI 生成，不含任何 ROG 官方素材，仅作视觉装饰。
 
 ## 本地预览
 
