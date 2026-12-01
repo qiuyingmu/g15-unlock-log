@@ -118,10 +118,10 @@ SaSetup 变量 GUID `72C5E28C-7783-43A1-8767-FAD73FCCAFA4`，Size `0x44C`，VarS
 
 ```
 site/                      静态站点（无构建、无外部依赖）
-├── index.html             主页：实测 / 方法 / 参数 / 脚本 / 注意
+├── index.html             单页应用：7 个分组（实测/方法/固件/参数/脚本/降压/注意）
 ├── cpu-uv.html            旧链接跳转页（内容已并入主页 #why）
 ├── assets/
-│   ├── style.css          浅色优先主题（可切暗色）
+│   ├── style.css          深色优先主题（可切浅色）
 │   ├── app.js             交互：语言 / 主题 / 滚动显现 / 进度条 / Tab / 复制 / 计算器
 │   ├── i18n.js            中英文词典（184 条，两页共用）
 │   ├── img/               ROG 风格配图（AI 生成，webp）
