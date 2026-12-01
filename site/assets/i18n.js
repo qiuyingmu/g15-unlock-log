@@ -235,7 +235,12 @@ const I18N = {
     "fig.cpu": "视觉配图 · AI 生成",
     "pack.title": "完整工具盘，一次拿走",
     "pack.desc": "含 UEFI Shell 引导、setup_var、RU.efi 与三个脚本。解压到 FAT32 U 盘根目录即可用，不用再逐个下载。",
-    "pack.btn": "下载打包文件"
+    "pack.btn": "下载打包文件",
+
+    "hx.k": "实测时序",
+    "hx.k2": "硬件",
+    "hx.foot": "HWiNFO 读数 · 2026-11-30",
+    "cx.foot": "三项全绿之后，FIVR 里的电压滑块才会解锁"
   },
 
   en: {
@@ -462,6 +467,11 @@ const I18N = {
     "fig.cpu": "Illustrative visual · AI generated",
     "pack.title": "The whole toolkit, one file",
     "pack.desc": "Ships the UEFI Shell, setup_var, RU.efi and all three scripts. Unzip to the root of a FAT32 USB drive — no per-file downloads.",
-    "pack.btn": "Download the zip"
+    "pack.btn": "Download the zip",
+
+    "hx.k": "verified timings",
+    "hx.k2": "hardware",
+    "hx.foot": "HWiNFO · measured 2026-11-30",
+    "cx.foot": "Once all three read 0/0/1, the FIVR voltage sliders unlock"
   }
 };
